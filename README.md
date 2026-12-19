@@ -1,2 +1,75 @@
 # RiskRadar
-FET445 Veri Madenciligi donem projesi: Nepal depremi bina hasar tahmini
+
+Bir binanın yapısal özelliklerine bakarak depremde ağır hasar alıp almayacağını tahmin ediyoruz.
+
+FET445 Veri Madenciliği final projesi. Veri: 2015 Nepal depremi, [Richter's Predictor, DrivenData](https://www.drivendata.org/competitions/57/nepal-earthquake/).
+
+**Ekip:** Muhammet Emin Çapan, Emin Akif Erzurumlu, Emre Özkaya
+
+## Ekip üyesiysen buradan başla
+
+1. **[GitHub rehberini](docs/GITHUB-REHBERI.md) aç** ve "Bir kere yapılacaklar" bölümünü bitir. Hiç Git bilmiyorsan da yeter.
+2. **[Planda](docs/PLAN.md) kendi işini bul:** ne yapacaksın, kimi bekliyorsun, son tarih ne.
+3. **[Ekip kurallarını](CONTRIBUTING.md) oku.** Kısa.
+4. **Yapay zekânı başlat** (aşağıda).
+
+## Yapay zekâ ile çalışma
+
+Kurallar [AGENTS.md](AGENTS.md) dosyasında. Claude Code, Codex, Cursor, Copilot ve Gemini CLI gibi araçları **proje klasörünün içinde** aç. Yine de her yeni sohbete şu mesajla başla, kuralları okuduğundan emin ol:
+
+```text
+Ben [ADIN SOYADIN]. Önce AGENTS.md, docs/PLAN.md ve CONTRIBUTING.md dosyalarını
+baştan sona oku. Sonra bana şunları sade Türkçe yaz:
+1. Uyman gereken en önemli 5 kural
+2. Plandaki sıradaki işim ve başlamak için neyi beklediğim
+3. Bu iş için açacağın dalın adı
+Git bilmiyorum; komutları sen çalıştır ve ne yaptığını tek cümleyle anlat.
+Ben "başla" demeden dosya değiştirme.
+```
+
+ChatGPT gibi dosyaları göremeyen bir site kullanıyorsan `AGENTS.md` ve `docs/PLAN.md` içeriğini de sohbete yapıştır. **Ham veriyi yapıştırma ya da yükleme**, yarışma kuralları yasaklıyor.
+
+Yapay zekâ yazsa da kodun sahibi sensin: videoda sen anlatacaksın. Anlamadığın satırı sor, anlamadan PR açma.
+
+## En önemli 6 kural
+
+1. `main` dalına doğrudan yazılmaz. Her iş kendi dalında yapılır, PR ile girer. Onay şart değil.
+2. Ham veri depoya girmez.
+3. Test kümesine son adıma kadar kimse bakmaz.
+4. Ölçekleme, kodlama, öznitelik seçimi ve örnekleme Pipeline içinde yapılır.
+5. Ortak kod `src/ortak.py` dosyasındadır; kopyalanmaz, haber vermeden değiştirilmez.
+6. Herkes yalnızca kendi not defterini düzenler.
+
+## Bir iş nasıl ilerler?
+
+```text
+main'i güncelle → dal aç → çalış → commit → push → PR aç → kontrol et → birleştir
+```
+
+Komutları adım adım [GitHub rehberinde](docs/GITHUB-REHBERI.md).
+
+## Projeyi çalıştırma
+
+Python 3.11 gerekir.
+
+```powershell
+git clone https://github.com/AkifErzurumlu/RiskRadar.git
+cd RiskRadar
+py -3.11 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m jupyter lab
+```
+
+Veri depoda yok; [data/README.md](data/README.md) adımlarıyla indirilir.
+
+**Not defterlerini çalıştırma sırası:** Henüz defter yok. Eklendikçe burada listelenecek.
+
+## Klasörler
+
+| Yol | İçerik |
+|---|---|
+| `data/` | Ham veri (yalnızca kendi bilgisayarında) |
+| `src/` | Ortak kod (`ortak.py`, henüz yazılmadı) |
+| `notebooks/` | Üyelerin not defterleri (henüz yok) |
+| `docs/` | Plan ve GitHub rehberi |
+| `AGENTS.md` | Yapay zekâ kuralları. `CLAUDE.md` ve `GEMINI.md` buraya yönlendirir |

@@ -1,0 +1,19 @@
+# Ham veri: DrivenData yeniden dağıtımı yasaklıyor
+data/*
+!data/README.md
+train_values*.csv
+train_labels*.csv
+test_values*.csv
+
+# Python
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Sistem ve editör
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+.vscode/
+.idea/
