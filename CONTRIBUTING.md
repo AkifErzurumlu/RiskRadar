@@ -2,6 +2,8 @@
 
 Ekip: Muhammet Emin Çapan, Emin Akif Erzurumlu, Emre Özkaya.
 Kim ne yapıyor, hangi sırayla: [docs/PLAN.md](docs/PLAN.md)
+Git bilmiyorsan: [docs/GITHUB-REHBERI.md](docs/GITHUB-REHBERI.md)
+Yapay zekâ kullanıyorsan: [AGENTS.md](AGENTS.md)
 
 ## Bozulmayacak 6 kural
 
@@ -19,7 +21,7 @@ git switch main
 git pull
 git switch -c emre/rfe-secimi
 # çalış, kaydet
-git add src/ortak.py
+git add notebooks/EmreOzkaya_23040301052_RiskRadar_FET445_1.ipynb
 git commit -m "model: RFE seçimi pipeline'a eklendi"
 git push -u origin emre/rfe-secimi
 ```
@@ -42,7 +44,7 @@ Sonra GitHub'da PR aç. `git add .` yerine dosya adını yaz; yanlış dosya gir
 
 - Bir PR tek iş yapar. Küçük PR, büyük PR'dan iyidir.
 - En az **bir** ekip arkadaşı onaylar. Kendi PR'ını onaysız birleştirme.
-- `src/ortak.py` değişirse **üçünüz de** onaylarsınız. O dosya değişince herkesin sonucu değişir; birleştikten sonra herkes not defterini yeniden çalıştırır.
+- `src/ortak.py` değişirse **diğer iki üye de** onaylar. GitHub tek onayda izin verir, ikinciyi siz beklersiniz. O dosya değişince herkesin sonucu değişir; birleştikten sonra herkes not defterini yeniden çalıştırır.
 - İnceleme 24 saat içinde yapılır. Yapılamıyorsa grupta haber verilir.
 - "Squash and merge" ile birleştir, sonra dalı sil.
 

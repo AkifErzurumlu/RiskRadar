@@ -10,4 +10,5 @@ Closes #
 - [ ] Test kümesine dokunulmadı
 - [ ] Ölçekleme, kodlama, seçim ve örnekleme Pipeline içinde
 - [ ] Ham veri eklenmedi, yollar göreli
-- [ ] `src/ortak.py` değiştiyse üç kişi de onayladı
+- [ ] `src/ortak.py` değiştiyse diğer iki üyenin de onayı beklenecek
+- [ ] Yapay zekânın yazdığı kodu anladım, videoda anlatabilirim
