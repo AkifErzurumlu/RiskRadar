@@ -4,7 +4,7 @@
 **Hedef:** `agir_hasar` = 1 (`damage_grade` 3), 0 (`damage_grade` 1–2)
 **Başarı ölçütü:** Test ROC-AUC en az 0,80 ve temel modelin (0,50) açıkça üzerinde
 
-Tarihler 3 Ocak 2027 teslim hedefine göre. Kesin tarih hocadan öğrenilince güncellenecek.
+Tarihler 27 Aralık 2026 Pazar teslim hedefine göre (14. hafta). Hoca kesin tarihi henüz yazmadı; daha erken bir gün söylerse tablo öne çekilir.
 
 ## Ortak kararlar
 
@@ -77,22 +77,22 @@ Her satır bir GitHub Issue olur.
 | No | İş | Sahip | Önce bitmesi gereken | Son tarih |
 |---|---|---|---|---|
 | 1 | Veriyi indir, satır sayısını ve sınıf oranını doğrula | Herkes | – | 20 Aralık |
-| 2 | `src/ortak.py` | Muhammet Emin | 1 | 22 Aralık |
-| 3 | EDA ve veri sözlüğü; her sütuna "tahmin anında biliniyor mu?" testi | Emin Akif | 1 | 22 Aralık |
-| 4 | `ortak.py` için sızıntı kontrolü ve inceleme | Emre | 2 | 22 Aralık |
-| 5 | Filtre yolu defteri | Muhammet Emin | 4 | 26 Aralık |
-| 6 | Gömülü yol defteri | Emin Akif | 3, 4 | 26 Aralık |
-| 7 | Sarmalayıcı yol defteri | Emre | 4 | 26 Aralık |
-| 8 | İlgili çalışmalar: 2–4 kaynak ve karşılaştırma tablosu | Emin Akif | – | 26 Aralık |
-| 9 | 10 teknik tablosu, ortak set ve "neden bu set" kararı | Emre toplar, herkes kendi grubunu çalıştırır | 4 | 26 Aralık |
-| 10 | K-Means risk profilleri | Emre | 4 | 28 Aralık |
-| 11 | Coğrafi kodsuz deneme ve bölge bazlı performans | Muhammet Emin | 5, 6, 7 | 28 Aralık |
-| 12 | Eşli testler, eşik seçimi, test kümesini bir kez açma, ekip tablosu | Birlikte | 5, 6, 7, 9 | 28 Aralık |
-| 13 | Hata analizi ve permütasyon önemi | Kazanan modelin sahibi | 12 | 29 Aralık |
-| 14 | Rapor | Emin Akif toplar, herkes kendi bölümünü yazar | 8–13 | 31 Aralık |
-| 15 | Video (en fazla 10 dakika) | Emre toplar, herkes konuşur | 12 | 2 Ocak |
-| 16 | Temiz kurulumla baştan çalıştırma testi | Muhammet Emin | 12 | 2 Ocak |
-| 17 | GitHub ve ALMS yüklemesi | Her üye ayrı ayrı | 14, 15, 16 | 3 Ocak |
+| 2 | `src/ortak.py` | Muhammet Emin | 1 | 21 Aralık |
+| 3 | EDA ve veri sözlüğü; her sütuna "tahmin anında biliniyor mu?" testi | Emin Akif | 1 | 21 Aralık |
+| 4 | `ortak.py` için sızıntı kontrolü ve inceleme | Emre | 2 | 21 Aralık |
+| 5 | Filtre yolu defteri | Muhammet Emin | 4 | 24 Aralık |
+| 6 | Gömülü yol defteri | Emin Akif | 3, 4 | 24 Aralık |
+| 7 | Sarmalayıcı yol defteri | Emre | 4 | 24 Aralık |
+| 8 | İlgili çalışmalar: 2–4 kaynak ve karşılaştırma tablosu | Emin Akif | – | 23 Aralık |
+| 9 | 10 teknik tablosu, ortak set ve "neden bu set" kararı | Emre toplar, herkes kendi grubunu çalıştırır | 4 | 24 Aralık |
+| 10 | K-Means risk profilleri | Emre | 4 | 24 Aralık |
+| 11 | Coğrafi kodsuz deneme ve bölge bazlı performans | Muhammet Emin | 5, 6, 7 | 25 Aralık |
+| 12 | Eşli testler, eşik seçimi, test kümesini bir kez açma, ekip tablosu | Birlikte | 5, 6, 7, 9 | 25 Aralık |
+| 13 | Hata analizi ve permütasyon önemi | Kazanan modelin sahibi | 12 | 25 Aralık |
+| 14 | Rapor | Emin Akif toplar, herkes kendi bölümünü yazar | 8–13 | 26 Aralık |
+| 15 | Video (en fazla 10 dakika) | Emre toplar, herkes konuşur | 12 | 26 Aralık |
+| 16 | Temiz kurulumla baştan çalıştırma testi | Muhammet Emin | 12 | 26 Aralık |
+| 17 | GitHub ve ALMS yüklemesi | Her üye ayrı ayrı | 14, 15, 16 | 27 Aralık |
 
 ## Test kümesini açma
 
