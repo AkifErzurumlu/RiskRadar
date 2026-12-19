@@ -33,7 +33,7 @@ Yapay zekâ yazsa da kodun sahibi sensin: videoda sen anlatacaksın. Anlamadığ
 
 ## En önemli 6 kural
 
-1. `main` dalına doğrudan yazılmaz. Her iş kendi dalında yapılır, PR ve 1 onayla girer.
+1. `main` dalına doğrudan yazılmaz. Her iş kendi dalında yapılır, PR ile girer. Onay şart değil.
 2. Ham veri depoya girmez.
 3. Test kümesine son adıma kadar kimse bakmaz.
 4. Ölçekleme, kodlama, öznitelik seçimi ve örnekleme Pipeline içinde yapılır.
@@ -43,7 +43,7 @@ Yapay zekâ yazsa da kodun sahibi sensin: videoda sen anlatacaksın. Anlamadığ
 ## Bir iş nasıl ilerler?
 
 ```text
-main'i güncelle → dal aç → çalış → commit → push → PR aç → arkadaşın onaylar → birleştir
+main'i güncelle → dal aç → çalış → commit → push → PR aç → kontrol et → birleştir
 ```
 
 Komutları adım adım [GitHub rehberinde](docs/GITHUB-REHBERI.md).

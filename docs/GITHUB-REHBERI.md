@@ -5,7 +5,7 @@
 | Kelime | Anlamı |
 |---|---|
 | **Repo (depo)** | Projenin GitHub'daki klasörü |
-| **Branch (dal)** | Senin çalışma kopyan. Burada yaptığın, onaylanana kadar kimseyi etkilemez |
+| **Branch (dal)** | Senin çalışma kopyan. Burada yaptığın, birleştirene kadar kimseyi etkilemez |
 | **Commit** | Kayıt noktası: "şunu yaptım" |
 | **Push** | Kayıtlarını GitHub'a gönderme |
 | **Pull Request (PR)** | "İşim bitti, bakıp ana projeye ekleyelim" isteği |
@@ -103,7 +103,7 @@ gh pr create --web
 
 Açılan sayfada başlığı ve şablonu doldur, **Create pull request** düğmesine bas. Linki gruba at.
 
-**6. Onaydan sonra birleştir.** PR sayfasında **Squash and merge**, ardından **Delete branch**. Sonra:
+**6. Kontrol et ve birleştir.** **Files changed** sekmesinde yalnızca kendi dosyaların mı var, bak. `src/ortak.py` değiştiyse önce grupta diğer ikisinin tamam demesini bekle. Sonra PR sayfasında **Squash and merge**, ardından **Delete branch**. Sonra:
 
 ```powershell
 git switch main
@@ -112,7 +112,7 @@ git pull
 
 Yeni iş için 1. adıma dön. Birleşmiş dalda çalışmaya devam etme.
 
-## Arkadaşının PR'ına bakma
+## Arkadaşının PR'ına bakma (isteğe bağlı)
 
 1. https://github.com/AkifErzurumlu/RiskRadar/pulls sayfasından PR'ı aç.
 2. **Files changed** sekmesinde değişiklikleri oku. Anlamadığın satırın yanındaki `+` ile soru yaz.

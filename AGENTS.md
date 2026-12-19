@@ -31,13 +31,13 @@ FET445 Veri Madenciliği final projesi. 2015 Nepal depremi verisiyle bir binanı
 - Başka üyenin not defterini değiştirme.
 - Skor, satır sayısı ya da kaynak uydurma. Çalıştırmadığın sonucu yazma. Kaynakçaya var olduğunu doğrulamadığın makaleyi ekleme.
 - Şifre, token ya da API anahtarını dosyaya yazma.
-- PR'ı onaylama ya da birleştirme. Bunu insanlar yapar.
+- PR'ı kendiliğinden birleştirme. GitHub onay istemediği için son kontrol kullanıcıdadır: değişiklikleri özetle, birleştirme kararını kullanıcıya bırak.
 
 ## 4. Önce sor
 
 Aşağıdakilerden biri gerekiyorsa değişiklik yapmadan önce kullanıcıya sor:
 
-- `src/ortak.py` değişikliği. Herkesin sonucunu etkiler, diğer iki üyenin de onayı gerekir.
+- `src/ortak.py` değişikliği. Herkesin sonucunu etkiler; birleştirmeden önce diğer iki üyenin de tamam demesi gerekir. Kullanıcıya bunu hatırlat.
 - Bölme, kat sayısı, ölçüt, tohum ya da hedef tanımı değişikliği.
 - Yeni paket ekleme ya da sürüm değiştirme.
 - Dosya silme ya da adını değiştirme.

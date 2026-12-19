@@ -26,7 +26,7 @@ Tarihler 3 Ocak 2027 teslim hedefine göre. Kesin tarih hocadan öğrenilince g�
 
 ## `src/ortak.py` sözleşmesi
 
-Herkesin defteri bu fonksiyonlara dayanır. İmzaları değiştirmek üç onay ister.
+Herkesin defteri bu fonksiyonlara dayanır. İmzaları değiştirmeden önce üçünüz anlaşırsınız.
 
 | Fonksiyon | Ne verir |
 |---|---|

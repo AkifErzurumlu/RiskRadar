@@ -43,12 +43,12 @@ Sonra GitHub'da PR aç. `git add .` yerine dosya adını yaz; yanlış dosya gir
 ## PR kuralları
 
 - Bir PR tek iş yapar. Küçük PR, büyük PR'dan iyidir.
-- En az **bir** ekip arkadaşı onaylar. Kendi PR'ını onaysız birleştirme.
-- `src/ortak.py` değişirse **diğer iki üye de** onaylar. GitHub tek onayda izin verir, ikinciyi siz beklersiniz. O dosya değişince herkesin sonucu değişir; birleştikten sonra herkes not defterini yeniden çalıştırır.
-- İnceleme 24 saat içinde yapılır. Yapılamıyorsa grupta haber verilir.
+- Onay zorunlu değil. PR şablonundaki kontrolleri bitirince kendi PR'ını kendin birleştirirsin. Emin değilsen arkadaşından bakmasını iste.
+- `src/ortak.py` değişecekse birleştirmeden **önce** gruba yaz ve diğer iki üyenin tamam demesini bekle. GitHub bunu zorlamaz. O dosya değişince herkesin sonucu değişir; birleştikten sonra herkes not defterini yeniden çalıştırır.
+- Bakması istenen kişi 24 saat içinde bakar. Bakamıyorsa grupta haber verir.
 - "Squash and merge" ile birleştir, sonra dalı sil.
 
-İnceleyen kişi şunlara bakar: sızıntı var mı, test kümesine dokunulmuş mu, ham veri girmiş mi, grafiklerde başlık ve eksen adı var mı.
+Birleştirmeden önce şunlara bak: sızıntı var mı, test kümesine dokunulmuş mu, ham veri girmiş mi, grafiklerde başlık ve eksen adı var mı.
 
 ## Not defterleri
 
@@ -77,5 +77,5 @@ Sonra GitHub'da PR aç. `git add .` yerine dosya adını yaz; yanlış dosya gir
 
 - [ ] Kod temiz bir çekirdekte baştan sona çalışıyor
 - [ ] Sonuçlar not defterinde yorumlanmış
-- [ ] PR onaylanmış ve `main` dalına girmiş
+- [ ] PR birleştirilmiş, iş `main` dalına girmiş
 - [ ] Raporun ilgili bölümü için 2–3 cümle not bırakılmış
