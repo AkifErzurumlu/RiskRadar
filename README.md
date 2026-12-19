@@ -62,7 +62,9 @@ py -3.11 -m venv .venv
 
 Veri depoda yok; [data/README.md](data/README.md) adımlarıyla indirilir.
 
-**Not defterlerini çalıştırma sırası:** Henüz defter yok. Eklendikçe burada listelenecek.
+**Not defterlerini çalıştırma sırası:**
+
+1. `notebooks/EminAkifErzurumlu_23040301074_RiskRadar_FET445_1.ipynb`: keşifsel veri analizi
 
 ## Klasörler
 
@@ -70,6 +72,6 @@ Veri depoda yok; [data/README.md](data/README.md) adımlarıyla indirilir.
 |---|---|
 | `data/` | Ham veri (yalnızca kendi bilgisayarında) |
 | `src/` | Ortak kod (`ortak.py`, henüz yazılmadı) |
-| `notebooks/` | Üyelerin not defterleri (henüz yok) |
-| `docs/` | Plan ve GitHub rehberi |
+| `notebooks/` | Üyelerin not defterleri |
+| `docs/` | Plan, GitHub rehberi ve veri sözlüğü |
 | `AGENTS.md` | Yapay zekâ kuralları. `CLAUDE.md` ve `GEMINI.md` buraya yönlendirir |
