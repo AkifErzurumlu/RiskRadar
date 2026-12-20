@@ -70,6 +70,8 @@ Hoca canlı derste 3 kişilik gruptan en az 10 teknik istedi. Her üye kendi gru
 
 Aynı lojistik regresyon, aynı katlar, 60 bin satırlık ayar örneği. Tüm öznitelikler referanstır. Kaç tekniğin hangi özniteliği seçtiği sayılır; çoğunluğun seçtiği ortak set de kat içinde hesaplanıp denenir.
 
+Öznitelik sayısı için üç defterde aynı kural: ayar örneğinde en iyi ROC-AUC'nin en fazla 0,005 altında kalan en küçük küme. Sayıyı bizim verdiğimiz tekniklerde tabloda k = 10 kullanılır; L1 sayısını ceza gücü belirler.
+
 ## Defter sonu tablosu
 
 Üç kişisel defter de aynı tabloyla ve altında 3–4 cümle yorumla biter (kuklaya göre kazanç, eğitim ile ÇD farkı).
@@ -147,7 +149,7 @@ Dosya adları boşluksuz ve Türkçe karaktersizdir. Yükleyen üyenin adı ve n
 
 ## Rapor bölümleri
 
-Hocanın Word şablonu kullanılır. Kaynakça ve ekler hariç en fazla 15–20 sayfa.
+Hocanın Word şablonu kullanılır. Kaynakça ve ekler hariç en fazla 10 sayfa: şablon 6–10 sayfa istiyor, ölçütlerdeki 15–20 ise üst sınır.
 
 | Bölüm | İçerik | Yazan |
 |---|---|---|
