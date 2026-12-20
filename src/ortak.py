@@ -22,6 +22,7 @@ import pandas as pd
 from scipy import stats
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.compose import ColumnTransformer
+from sklearn.feature_selection import chi2
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import f1_score
@@ -56,6 +57,8 @@ KATEGORIK = [
     "plan_configuration",
     "legal_ownership_status",
 ]
+# Üç seviye de hedef kodlanır. geo_level_1_id için one-hot denendi: ROC-AUC farkı
+# 0,001, öznitelik sayısı 69 yerine 99 (bkz. EDA defteri, #25)
 COGRAFI = ["geo_level_1_id", "geo_level_2_id", "geo_level_3_id"]
 BILINMEYEN_YAS = 995  # gerçek yaş değil, bir kod
 
@@ -153,13 +156,15 @@ class YuksekKorelasyonAt(BaseEstimator, TransformerMixin):
 def on_isleme(aile, X=None):
     """Öğrenilmemiş ColumnTransformer döndürür.
 
-    aile = "dogrusal": sayısal ve 0/1 sütunlar ölçeklenir, kategorikler one-hot,
-                       bölge kodları hedef kodlama.
+    aile = "dogrusal": 5 sayısal sütun ölçeklenir; kategorikler one-hot;
+                       üç bölge kodu hedef kodlama.
     aile = "agac":     aynısı, ölçekleme yok.
     İkisinde de önce yüksek korelasyonlu (|r| > 0,95) sayısal sütunlardan biri atılır
     ve boş age değeri medyanla doldurulur.
+    0/1 sütunlar ve one-hot sütunlar ölçeklenmez, 0/1 kalır. Böylece χ² gibi
+    negatif değer kabul etmeyen yöntemler bunlarda çalışır (bkz. ki_kare_ikili).
 
-    X verilirse 0/1 sütun listesi oradan alınır (ör. sütun çıkarılmış veri için).
+    X verilirse sütun listeleri oradan alınır (ör. coğrafi kodsuz deneme için).
     Verilmezse veri_yukle() çıktısındaki tüm sütunlar beklenir.
 
     Uyarı: TargetEncoder hiçbir zaman Pipeline dışında fit edilmez.
@@ -183,7 +188,8 @@ def on_isleme(aile, X=None):
         sayisal_adimlar.append(("olcekle", StandardScaler()))
 
     parcalar = [
-        ("sayisal", Pipeline(sayisal_adimlar), sayisal + ikili),
+        ("sayisal", Pipeline(sayisal_adimlar), sayisal),
+        ("ikili", "passthrough", ikili),
         ("kategorik", OneHotEncoder(handle_unknown="ignore", sparse_output=False), kategorik),
     ]
     if cografi:
@@ -212,6 +218,23 @@ def _varsayilan_ikili():
         + [f"has_secondary_use_{k}" for k in kullanimlar]
         + ["yas_bilinmiyor"]
     )
+
+
+def ki_kare_ikili(X, y):
+    """χ² skoru, yalnızca 0/1 sütunlarda (one-hot ve ikili). SelectKBest ile kullanılır.
+
+    χ² negatif değer kabul etmez. Ölçeklenmiş sayısal ve hedef kodlanmış sütunlar
+    0/1 olmadığı için skor almaz (NaN); k, 0/1 sütun sayısını (tüm veride 61) aşmadıkça
+    SelectKBest onları seçmez.
+    Kullanım: SelectKBest(ortak.ki_kare_ikili, k=20)
+    """
+    X = np.asarray(X, dtype=float)
+    ikili_mi = np.all((X == 0) | (X == 1), axis=0)
+    skor = np.full(X.shape[1], np.nan)
+    p = np.full(X.shape[1], np.nan)
+    if ikili_mi.any():
+        skor[ikili_mi], p[ikili_mi] = chi2(X[:, ikili_mi], y)
+    return skor, p
 
 
 # ---------------------------------------------------------------------------
@@ -300,7 +323,7 @@ def secim_karsilastir(teknikler, X, y, cv=None, n_jobs=1):
 
     return {
         "tablo": pd.DataFrame(satirlar).set_index("Teknik"),
-        "siklik": pd.DataFrame(sikliklar).fillna(0.0),
+        "siklik": pd.DataFrame(sikliklar).fillna(0.0).astype(float),
         "katlar": kat_tablolari,
     }
 
