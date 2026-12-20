@@ -80,7 +80,7 @@ Bölge kodları ile aile sayısı birlikte ele alındığında küçük gruplar 
 
 ### 5.1 Veri kalitesi
 
-İki dosyadaki bina kimlikleri bire bir eşleşti. Boş hücre bulmadık. Farklı kimliklere sahip binalar aynı özellikleri taşıyabildiği için bu kayıtları koruduk. Tüm veride 1.390 binanın yaşı 995 olarak kaydedilmiş. Eğitim bölümünde 200 ile 995 arasında değer bulunmaması özel bir kod olabileceğini düşündürüyor. Kodun anlamı ve nasıl işleneceği henüz kesinleşmedi.
+İki dosyadaki bina kimlikleri bire bir eşleşti. Boş hücre bulmadık. Farklı kimliklere sahip binalar aynı özellikleri taşıyabildiği için bu kayıtları koruduk. Tüm veride 1.390 binanın yaşı 995 olarak kaydedilmiş. Eğitim bölümünde 200 ile 995 arasında değer bulunmaması özel bir kod olabileceğini düşündürüyor. Veri sayfası kodun anlamını açıklamıyor. Bu değeri gerçek yaş saymadık: `yas_bilinmiyor` adlı ikili bir sütun ekledik ve boş bıraktığımız yaşı eğitim katının medyanıyla doldurduk. Medyan Pipeline içinde öğreniliyor.
 
 Hasar etiketini girdilerden çıkardık. Anket depremden sonra yapıldığı için aile sayısının ve ikincil kullanım bilgilerinin deprem öncesini yansıtıp yansıtmadığı belirsiz.
 
@@ -97,6 +97,8 @@ Ağır hasarlı binalar toplamın %33,47'sini oluşturuyor. Her binayı diğer s
 ### 5.3 Hedefle ilişkiler
 
 İlişkileri incelemeden önce sınıf oranlarını koruyarak verinin %20'sini ayırdık. Eğitim bölümünde üç katlı binalarda ağır hasar oranı yaklaşık %44'e çıkıyor ve daha fazla katı olanlarda düşüyor. Bu örüntü, ağaç modellerini lojistik regresyonla karşılaştırmak için bir gerekçe sunuyor. Malzeme ve konum da değişebildiğinden bu farkı tek başına kat sayısına bağlayamayız.
+
+Yüksek korelasyonlu (|r| > 0,95) sayısal sütunlardan birini atmayı planlamıştık, ancak gerekmedi. Eğitim bölümünde en yüksek ilişki kat sayısı ile yükseklik arasında ve yaklaşık 0,77.
 
 ### 5.4 Temel görselleştirmeler
 
