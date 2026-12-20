@@ -224,7 +224,8 @@ def ki_kare_ikili(X, y):
     """χ² skoru, yalnızca 0/1 sütunlarda (one-hot ve ikili). SelectKBest ile kullanılır.
 
     χ² negatif değer kabul etmez. Ölçeklenmiş sayısal ve hedef kodlanmış sütunlar
-    0/1 olmadığı için skor almaz (NaN); SelectKBest onları hiç seçmez.
+    0/1 olmadığı için skor almaz (NaN); k, 0/1 sütun sayısını (tüm veride 61) aşmadıkça
+    SelectKBest onları seçmez.
     Kullanım: SelectKBest(ortak.ki_kare_ikili, k=20)
     """
     X = np.asarray(X, dtype=float)
@@ -322,7 +323,7 @@ def secim_karsilastir(teknikler, X, y, cv=None, n_jobs=1):
 
     return {
         "tablo": pd.DataFrame(satirlar).set_index("Teknik"),
-        "siklik": pd.DataFrame(sikliklar).fillna(0.0),
+        "siklik": pd.DataFrame(sikliklar).fillna(0.0).astype(float),
         "katlar": kat_tablolari,
     }
 
