@@ -65,13 +65,14 @@ Veri depoda yok; [data/README.md](data/README.md) adımlarıyla indirilir.
 **Not defterlerini çalıştırma sırası:**
 
 1. `notebooks/EminAkifErzurumlu_23040301074_RiskRadar_FET445_1.ipynb`: keşifsel veri analizi
+2. `notebooks/EminAkifErzurumlu_23040301074_RiskRadar_FET445_2.ipynb`: L1 ile öznitelik seçimi ve model karşılaştırması
 
 ## Klasörler
 
 | Yol | İçerik |
 |---|---|
 | `data/` | Ham veri (yalnızca kendi bilgisayarında) |
-| `src/` | Ortak kod (`ortak.py`, henüz yazılmadı) |
+| `src/` | Ortak kod (`ortak.py`: veri yükleme, bölme, ön işleme, katlar, ölçütler) |
 | `notebooks/` | Üyelerin not defterleri |
 | `docs/` | Plan, GitHub rehberi ve veri sözlüğü |
 | `AGENTS.md` | Yapay zekâ kuralları. `CLAUDE.md` ve `GEMINI.md` buraya yönlendirir |
