@@ -57,10 +57,9 @@ KATEGORIK = [
     "plan_configuration",
     "legal_ownership_status",
 ]
+# Üç seviye de hedef kodlanır. geo_level_1_id için one-hot denendi: ROC-AUC farkı
+# 0,001, öznitelik sayısı 69 yerine 99 (bkz. EDA defteri, #25)
 COGRAFI = ["geo_level_1_id", "geo_level_2_id", "geo_level_3_id"]
-# EDA kararı: 31 değerli 1. seviye one-hot, çok değerli 2. ve 3. seviye hedef kodlama
-COGRAFI_ONE_HOT = ["geo_level_1_id"]
-COGRAFI_HEDEF = ["geo_level_2_id", "geo_level_3_id"]
 BILINMEYEN_YAS = 995  # gerçek yaş değil, bir kod
 
 # cross_validate ölçüt adları -> tablolardaki adlar
@@ -157,8 +156,8 @@ class YuksekKorelasyonAt(BaseEstimator, TransformerMixin):
 def on_isleme(aile, X=None):
     """Öğrenilmemiş ColumnTransformer döndürür.
 
-    aile = "dogrusal": 5 sayısal sütun ölçeklenir; kategorikler ve geo_level_1_id one-hot;
-                       geo_level_2_id ve geo_level_3_id hedef kodlama.
+    aile = "dogrusal": 5 sayısal sütun ölçeklenir; kategorikler one-hot;
+                       üç bölge kodu hedef kodlama.
     aile = "agac":     aynısı, ölçekleme yok.
     İkisinde de önce yüksek korelasyonlu (|r| > 0,95) sayısal sütunlardan biri atılır
     ve boş age değeri medyanla doldurulur.
@@ -174,14 +173,12 @@ def on_isleme(aile, X=None):
         raise ValueError('aile "dogrusal" ya da "agac" olmalı')
 
     if X is None:
-        sayisal, ikili = SAYISAL, _varsayilan_ikili()
-        one_hot = KATEGORIK + COGRAFI_ONE_HOT
-        hedef = COGRAFI_HEDEF
+        sayisal, kategorik, cografi, ikili = SAYISAL, KATEGORIK, COGRAFI, _varsayilan_ikili()
     else:
         sayisal = [s for s in SAYISAL if s in X.columns]
+        kategorik = [s for s in KATEGORIK if s in X.columns]
+        cografi = [s for s in COGRAFI if s in X.columns]
         ikili = ikili_sutunlar(X)
-        one_hot = [s for s in KATEGORIK + COGRAFI_ONE_HOT if s in X.columns]
-        hedef = [s for s in COGRAFI_HEDEF if s in X.columns]
 
     sayisal_adimlar = [
         ("korelasyon", YuksekKorelasyonAt(esik=0.95)),
@@ -193,14 +190,14 @@ def on_isleme(aile, X=None):
     parcalar = [
         ("sayisal", Pipeline(sayisal_adimlar), sayisal),
         ("ikili", "passthrough", ikili),
-        ("kategorik", OneHotEncoder(handle_unknown="ignore", sparse_output=False), one_hot),
+        ("kategorik", OneHotEncoder(handle_unknown="ignore", sparse_output=False), kategorik),
     ]
-    if hedef:
+    if cografi:
         hedef_kodlama = TargetEncoder(
             target_type="binary",
             cv=StratifiedKFold(5, shuffle=True, random_state=TOHUM),
         )
-        parcalar.append(("cografi", hedef_kodlama, hedef))
+        parcalar.append(("cografi", hedef_kodlama, cografi))
 
     return ColumnTransformer(parcalar, remainder="drop", verbose_feature_names_out=False)
 
