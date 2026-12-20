@@ -94,6 +94,24 @@ Her işin ayrıntısı kendi GitHub Issue'sunda. İşi bitiren PR açıklamasın
 | 16 | Temiz kurulumla baştan çalıştırma testi | Muhammet Emin | 12 | [#17](https://github.com/AkifErzurumlu/RiskRadar/issues/17) |
 | 17 | GitHub ve ALMS yüklemesi | Her üye ayrı ayrı | 14, 15, 16 | [#18](https://github.com/AkifErzurumlu/RiskRadar/issues/18) |
 
+## Yapılış sırası
+
+Bir adım bitmeden sonrakine geçilmez. Aynı adımdaki işler aynı anda yapılır.
+
+| Adım | Muhammet Emin | Emin Akif | Emre |
+|---|---|---|---|
+| 1 | Veriyi indir [#4](https://github.com/AkifErzurumlu/RiskRadar/issues/4) | Rapor 1–5. bölümler | Veriyi indir [#4](https://github.com/AkifErzurumlu/RiskRadar/issues/4) |
+| 2 | `src/ortak.py` [#5](https://github.com/AkifErzurumlu/RiskRadar/issues/5) | Rapor 1–5. bölümler | Kurulumu bitir, RFE ve K-Means'e hazırlan |
+| 3 | Bulunan hataları düzelt | Rapor 1–5. bölümler | `ortak.py` sızıntı kontrolü [#6](https://github.com/AkifErzurumlu/RiskRadar/issues/6) |
+| 4 | Filtre defteri [#7](https://github.com/AkifErzurumlu/RiskRadar/issues/7) ve filtre teknikleri [#10](https://github.com/AkifErzurumlu/RiskRadar/issues/10) | Gömülü defter [#8](https://github.com/AkifErzurumlu/RiskRadar/issues/8) ve gömülü teknikler [#10](https://github.com/AkifErzurumlu/RiskRadar/issues/10) | Sarmalayıcı defter [#9](https://github.com/AkifErzurumlu/RiskRadar/issues/9) ve sarmalayıcı teknikler [#10](https://github.com/AkifErzurumlu/RiskRadar/issues/10) |
+| 5 | Coğrafi kodsuz deneme [#12](https://github.com/AkifErzurumlu/RiskRadar/issues/12) | Rapor 7. bölüm, kendi modelleri | 10 teknik tablosunu topla [#10](https://github.com/AkifErzurumlu/RiskRadar/issues/10), sonra K-Means [#11](https://github.com/AkifErzurumlu/RiskRadar/issues/11) |
+| 6 | Birlikte: eşli testler, eşik, test kümesini bir kez açma [#13](https://github.com/AkifErzurumlu/RiskRadar/issues/13) | Birlikte [#13](https://github.com/AkifErzurumlu/RiskRadar/issues/13) | Birlikte [#13](https://github.com/AkifErzurumlu/RiskRadar/issues/13) |
+| 7 | Temiz kurulum testi [#17](https://github.com/AkifErzurumlu/RiskRadar/issues/17) | Rapor bölümlerini toplamaya başla [#15](https://github.com/AkifErzurumlu/RiskRadar/issues/15) | Video planı [#16](https://github.com/AkifErzurumlu/RiskRadar/issues/16) |
+| 8 | Kendi rapor bölümleri ve video kaydı | Raporu bitir [#15](https://github.com/AkifErzurumlu/RiskRadar/issues/15) | Kendi rapor bölümleri, videoyu birleştir [#16](https://github.com/AkifErzurumlu/RiskRadar/issues/16) |
+| 9 | Yükleme [#18](https://github.com/AkifErzurumlu/RiskRadar/issues/18) | Yükleme [#18](https://github.com/AkifErzurumlu/RiskRadar/issues/18) | Yükleme [#18](https://github.com/AkifErzurumlu/RiskRadar/issues/18) |
+
+Hata analizi [#14](https://github.com/AkifErzurumlu/RiskRadar/issues/14) 7. adımda yapılır; sahibi 6. adımda kazanan modelin sahibidir.
+
 ## Test kümesini açma
 
 1. Üç kişisel yol `main` dalına girmiş olur.
