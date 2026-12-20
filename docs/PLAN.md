@@ -4,7 +4,7 @@
 **Hedef:** `agir_hasar` = 1 (`damage_grade` 3), 0 (`damage_grade` 1–2)
 **Başarı ölçütü:** Test ROC-AUC en az 0,80 ve temel modelin (0,50) açıkça üzerinde
 
-Tarihler 27 Aralık 2026 Pazar teslim hedefine göre (14. hafta). Hoca kesin tarihi henüz yazmadı; daha erken bir gün söylerse tablo öne çekilir.
+Gün yok: işler sırayla, mümkün olan en kısa sürede biter. Sırayı "Önce bitmesi gereken" sütunu belirler.
 
 ## Ortak kararlar
 
@@ -72,27 +72,27 @@ Aynı lojistik regresyon, aynı katlar, 60 bin satırlık ayar örneği. Tüm ö
 
 ## İşler
 
-Her satır bir GitHub Issue olur.
+Her işin ayrıntısı kendi GitHub Issue'sunda. İşi bitiren PR açıklamasına `Closes #numara` yazar, Issue kendiliğinden kapanır.
 
-| No | İş | Sahip | Önce bitmesi gereken | Son tarih |
+| No | İş | Sahip | Önce bitmesi gereken | Issue |
 |---|---|---|---|---|
-| 1 | Veriyi indir, satır sayısını ve sınıf oranını doğrula | Herkes | – | 20 Aralık |
-| 2 | `src/ortak.py` | Muhammet Emin | 1 | 21 Aralık |
-| 3 | EDA ve veri sözlüğü; her sütuna "tahmin anında biliniyor mu?" testi | Emin Akif | 1 | 21 Aralık |
-| 4 | `ortak.py` için sızıntı kontrolü ve inceleme | Emre | 2 | 21 Aralık |
-| 5 | Filtre yolu defteri | Muhammet Emin | 4 | 24 Aralık |
-| 6 | Gömülü yol defteri | Emin Akif | 3, 4 | 24 Aralık |
-| 7 | Sarmalayıcı yol defteri | Emre | 4 | 24 Aralık |
-| 8 | İlgili çalışmalar: 2–4 kaynak ve karşılaştırma tablosu | Emin Akif | – | 23 Aralık |
-| 9 | 10 teknik tablosu, ortak set ve "neden bu set" kararı | Emre toplar, herkes kendi grubunu çalıştırır | 4 | 24 Aralık |
-| 10 | K-Means risk profilleri | Emre | 4 | 24 Aralık |
-| 11 | Coğrafi kodsuz deneme ve bölge bazlı performans | Muhammet Emin | 5, 6, 7 | 25 Aralık |
-| 12 | Eşli testler, eşik seçimi, test kümesini bir kez açma, ekip tablosu | Birlikte | 5, 6, 7, 9 | 25 Aralık |
-| 13 | Hata analizi ve permütasyon önemi | Kazanan modelin sahibi | 12 | 25 Aralık |
-| 14 | Rapor | Emin Akif toplar, herkes kendi bölümünü yazar | 8–13 | 26 Aralık |
-| 15 | Video (en fazla 10 dakika) | Emre toplar, herkes konuşur | 12 | 26 Aralık |
-| 16 | Temiz kurulumla baştan çalıştırma testi | Muhammet Emin | 12 | 26 Aralık |
-| 17 | GitHub ve ALMS yüklemesi | Her üye ayrı ayrı | 14, 15, 16 | 27 Aralık |
+| 1 | Veriyi indir, satır sayısını ve sınıf oranını doğrula | Herkes | – | [#4](https://github.com/AkifErzurumlu/RiskRadar/issues/4) |
+| 2 | `src/ortak.py` | Muhammet Emin | 1 | [#5](https://github.com/AkifErzurumlu/RiskRadar/issues/5) |
+| 3 | EDA ve veri sözlüğü; her sütuna "tahmin anında biliniyor mu?" testi | Emin Akif | 1 | Taslağı hazır |
+| 4 | `ortak.py` için sızıntı kontrolü ve inceleme | Emre | 2 | [#6](https://github.com/AkifErzurumlu/RiskRadar/issues/6) |
+| 5 | Filtre yolu defteri | Muhammet Emin | 4 | [#7](https://github.com/AkifErzurumlu/RiskRadar/issues/7) |
+| 6 | Gömülü yol defteri | Emin Akif | 3, 4 | [#8](https://github.com/AkifErzurumlu/RiskRadar/issues/8) |
+| 7 | Sarmalayıcı yol defteri | Emre | 4 | [#9](https://github.com/AkifErzurumlu/RiskRadar/issues/9) |
+| 8 | İlgili çalışmalar: 2–4 kaynak ve karşılaştırma tablosu | Emin Akif | – | Taslağı hazır |
+| 9 | 10 teknik tablosu, ortak set ve "neden bu set" kararı | Emre toplar, herkes kendi grubunu çalıştırır | 4 | [#10](https://github.com/AkifErzurumlu/RiskRadar/issues/10) |
+| 10 | K-Means risk profilleri | Emre | 4 | [#11](https://github.com/AkifErzurumlu/RiskRadar/issues/11) |
+| 11 | Coğrafi kodsuz deneme ve bölge bazlı performans | Muhammet Emin | 5, 6, 7 | [#12](https://github.com/AkifErzurumlu/RiskRadar/issues/12) |
+| 12 | Eşli testler, eşik seçimi, test kümesini bir kez açma, ekip tablosu | Birlikte | 5, 6, 7, 9 | [#13](https://github.com/AkifErzurumlu/RiskRadar/issues/13) |
+| 13 | Hata analizi ve permütasyon önemi | Kazanan modelin sahibi | 12 | [#14](https://github.com/AkifErzurumlu/RiskRadar/issues/14) |
+| 14 | Rapor | Emin Akif toplar, herkes kendi bölümünü yazar | 8–13 | [#15](https://github.com/AkifErzurumlu/RiskRadar/issues/15) |
+| 15 | Video (en fazla 10 dakika) | Emre toplar, herkes konuşur | 12 | [#16](https://github.com/AkifErzurumlu/RiskRadar/issues/16) |
+| 16 | Temiz kurulumla baştan çalıştırma testi | Muhammet Emin | 12 | [#17](https://github.com/AkifErzurumlu/RiskRadar/issues/17) |
+| 17 | GitHub ve ALMS yüklemesi | Her üye ayrı ayrı | 14, 15, 16 | [#18](https://github.com/AkifErzurumlu/RiskRadar/issues/18) |
 
 ## Test kümesini açma
 

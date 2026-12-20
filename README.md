@@ -9,7 +9,7 @@ FET445 Veri Madenciliği final projesi. Veri: 2015 Nepal depremi, [Richter's Pre
 ## Ekip üyesiysen buradan başla
 
 1. **[GitHub rehberini](docs/GITHUB-REHBERI.md) aç** ve "Bir kere yapılacaklar" bölümünü bitir. Hiç Git bilmiyorsan da yeter.
-2. **[Planda](docs/PLAN.md) kendi işini bul:** ne yapacaksın, kimi bekliyorsun, son tarih ne.
+2. **[Planda](docs/PLAN.md) kendi işini bul:** ne yapacaksın, kimi bekliyorsun.
 3. **[Ekip kurallarını](CONTRIBUTING.md) oku.** Kısa.
 4. **Yapay zekânı başlat** (aşağıda).
 
