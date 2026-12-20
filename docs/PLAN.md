@@ -70,6 +70,21 @@ Hoca canlı derste 3 kişilik gruptan en az 10 teknik istedi. Her üye kendi gru
 
 Aynı lojistik regresyon, aynı katlar, 60 bin satırlık ayar örneği. Tüm öznitelikler referanstır. Kaç tekniğin hangi özniteliği seçtiği sayılır; çoğunluğun seçtiği ortak set de kat içinde hesaplanıp denenir.
 
+## Defter sonu tablosu
+
+Üç kişisel defter de aynı tabloyla ve altında 3–4 cümle yorumla biter (kuklaya göre kazanç, eğitim ile ÇD farkı).
+
+| Model | Öznitelik kümesi (sayı) | ROC-AUC (ÇD ort ± ss) | PR-AUC (ÇD ort ± ss) | F1 makro (ÇD ort ± ss) | Recall (ÇD ort ± ss) | Eğitim ROC-AUC | Test (son model) | Süre |
+|---|---|---|---|---|---|---|---|---|
+
+Test sütunu, test kümesi birlikte açılana kadar boş kalır. Her ölçütte en iyi değer işaretlenir.
+
+## K-Means
+
+- Destekleyici analizdir, küçük tutulur.
+- k = 2–10 denenir. k, dirsek ve siluet yöntemiyle seçilir; siluet örneklemde hesaplanır.
+- Hedef sütunu kümelemeye girmez. Kümeler sonradan ağır hasar oranıyla yorumlanır.
+
 ## İşler
 
 Her işin ayrıntısı kendi GitHub Issue'sunda. İşi bitiren PR açıklamasına `Closes #numara` yazar, Issue kendiliğinden kapanır.
@@ -118,6 +133,17 @@ Hata analizi [#14](https://github.com/AkifErzurumlu/RiskRadar/issues/14) 7. adı
 2. Kazanan ÇD skorları ve eşli testle seçilir. İstatistiksel olarak berabereyse daha basit ve hızlı olan alınır.
 3. Her üyenin son modeli, ayarları ve eşiği yazılıp dondurulur.
 4. Test bir kez çalıştırılır. Sonuç kötü çıksa da model değiştirilmez; raporda yorumlanır.
+
+## Teslim listesi
+
+Dosya adları boşluksuz ve Türkçe karaktersizdir. Yükleyen üyenin adı ve numarasıyla başlar: `AdSoyad_OgrenciNo_RiskRadar_FET445_...`
+
+- [ ] Rapor: `..._ProjectReport.pdf`. Hocanın Word şablonu, IEEE kaynakça, üç üyenin katkı beyanı, kapakta YouTube ve GitHub bağlantıları
+- [ ] Not defterleri: `..._1.ipynb`, `..._2.ipynb`. Yazan üyenin adıyla
+- [ ] Video: `..._Presentation.mp4`. En fazla 10 dakika; YouTube'da herkese açık ya da liste dışı; GitHub'a konacaksa 100 MB altı ya da Git LFS
+- [ ] Veri sözlüğü, README, `requirements.txt` ve Python dosyaları
+- [ ] Hepsi tek ZIP olarak ALMS'de. ZIP'e ham veri konmaz
+- [ ] Her üye ALMS'ye ayrı yükler. ALMS'ye yüklenmeyen değerlendirilmez
 
 ## Rapor bölümleri
 
