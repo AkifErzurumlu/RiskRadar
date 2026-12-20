@@ -22,6 +22,7 @@ import pandas as pd
 from scipy import stats
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.compose import ColumnTransformer
+from sklearn.feature_selection import chi2
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import f1_score
@@ -57,6 +58,9 @@ KATEGORIK = [
     "legal_ownership_status",
 ]
 COGRAFI = ["geo_level_1_id", "geo_level_2_id", "geo_level_3_id"]
+# EDA kararı: 31 değerli 1. seviye one-hot, çok değerli 2. ve 3. seviye hedef kodlama
+COGRAFI_ONE_HOT = ["geo_level_1_id"]
+COGRAFI_HEDEF = ["geo_level_2_id", "geo_level_3_id"]
 BILINMEYEN_YAS = 995  # gerçek yaş değil, bir kod
 
 # cross_validate ölçüt adları -> tablolardaki adlar
@@ -153,13 +157,15 @@ class YuksekKorelasyonAt(BaseEstimator, TransformerMixin):
 def on_isleme(aile, X=None):
     """Öğrenilmemiş ColumnTransformer döndürür.
 
-    aile = "dogrusal": sayısal ve 0/1 sütunlar ölçeklenir, kategorikler one-hot,
-                       bölge kodları hedef kodlama.
+    aile = "dogrusal": 5 sayısal sütun ölçeklenir; kategorikler ve geo_level_1_id one-hot;
+                       geo_level_2_id ve geo_level_3_id hedef kodlama.
     aile = "agac":     aynısı, ölçekleme yok.
     İkisinde de önce yüksek korelasyonlu (|r| > 0,95) sayısal sütunlardan biri atılır
     ve boş age değeri medyanla doldurulur.
+    0/1 sütunlar ve one-hot sütunlar ölçeklenmez, 0/1 kalır. Böylece χ² gibi
+    negatif değer kabul etmeyen yöntemler bunlarda çalışır (bkz. ki_kare_ikili).
 
-    X verilirse 0/1 sütun listesi oradan alınır (ör. sütun çıkarılmış veri için).
+    X verilirse sütun listeleri oradan alınır (ör. coğrafi kodsuz deneme için).
     Verilmezse veri_yukle() çıktısındaki tüm sütunlar beklenir.
 
     Uyarı: TargetEncoder hiçbir zaman Pipeline dışında fit edilmez.
@@ -168,12 +174,14 @@ def on_isleme(aile, X=None):
         raise ValueError('aile "dogrusal" ya da "agac" olmalı')
 
     if X is None:
-        sayisal, kategorik, cografi, ikili = SAYISAL, KATEGORIK, COGRAFI, _varsayilan_ikili()
+        sayisal, ikili = SAYISAL, _varsayilan_ikili()
+        one_hot = KATEGORIK + COGRAFI_ONE_HOT
+        hedef = COGRAFI_HEDEF
     else:
         sayisal = [s for s in SAYISAL if s in X.columns]
-        kategorik = [s for s in KATEGORIK if s in X.columns]
-        cografi = [s for s in COGRAFI if s in X.columns]
         ikili = ikili_sutunlar(X)
+        one_hot = [s for s in KATEGORIK + COGRAFI_ONE_HOT if s in X.columns]
+        hedef = [s for s in COGRAFI_HEDEF if s in X.columns]
 
     sayisal_adimlar = [
         ("korelasyon", YuksekKorelasyonAt(esik=0.95)),
@@ -183,15 +191,16 @@ def on_isleme(aile, X=None):
         sayisal_adimlar.append(("olcekle", StandardScaler()))
 
     parcalar = [
-        ("sayisal", Pipeline(sayisal_adimlar), sayisal + ikili),
-        ("kategorik", OneHotEncoder(handle_unknown="ignore", sparse_output=False), kategorik),
+        ("sayisal", Pipeline(sayisal_adimlar), sayisal),
+        ("ikili", "passthrough", ikili),
+        ("kategorik", OneHotEncoder(handle_unknown="ignore", sparse_output=False), one_hot),
     ]
-    if cografi:
+    if hedef:
         hedef_kodlama = TargetEncoder(
             target_type="binary",
             cv=StratifiedKFold(5, shuffle=True, random_state=TOHUM),
         )
-        parcalar.append(("cografi", hedef_kodlama, cografi))
+        parcalar.append(("cografi", hedef_kodlama, hedef))
 
     return ColumnTransformer(parcalar, remainder="drop", verbose_feature_names_out=False)
 
@@ -212,6 +221,22 @@ def _varsayilan_ikili():
         + [f"has_secondary_use_{k}" for k in kullanimlar]
         + ["yas_bilinmiyor"]
     )
+
+
+def ki_kare_ikili(X, y):
+    """χ² skoru, yalnızca 0/1 sütunlarda (one-hot ve ikili). SelectKBest ile kullanılır.
+
+    χ² negatif değer kabul etmez. Ölçeklenmiş sayısal ve hedef kodlanmış sütunlar
+    0/1 olmadığı için skor almaz (NaN); SelectKBest onları hiç seçmez.
+    Kullanım: SelectKBest(ortak.ki_kare_ikili, k=20)
+    """
+    X = np.asarray(X, dtype=float)
+    ikili_mi = np.all((X == 0) | (X == 1), axis=0)
+    skor = np.full(X.shape[1], np.nan)
+    p = np.full(X.shape[1], np.nan)
+    if ikili_mi.any():
+        skor[ikili_mi], p[ikili_mi] = chi2(X[:, ikili_mi], y)
+    return skor, p
 
 
 # ---------------------------------------------------------------------------
