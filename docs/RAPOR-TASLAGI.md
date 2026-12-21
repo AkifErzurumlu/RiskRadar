@@ -355,7 +355,7 @@ Kod, defterler ve belgeler herkese açık: https://github.com/AkifErzurumlu/Risk
 2. İki CSV dosyasını DrivenData'dan indirip `data/raw/` klasörüne koymak. Yarışma kuralları yeniden dağıtımı yasakladığı için veri depoda yok.
 3. Defterleri README'deki sırayla çalıştırmak.
 
-Rastgelelik içeren her adımda `random_state=42` kullandık. Bölme ve katlar ortak koddan geldiği için herkes aynı binalarla çalışıyor. Bazı ölçümleri farklı bilgisayarlarda yineledik (Naive Bayes'te alt örnekleme, eşli testler, karar eşiği); skorlar aynı çıktı.
+Rastgelelik içeren her adımda `random_state=42` kullandık. Bölme ve katlar ortak koddan geldiği için herkes aynı binalarla çalışıyor. Bazı ölçümleri farklı bilgisayarlarda yineledik (Naive Bayes'te alt örnekleme, rastgele ormanın 15 katlı skoru, karar eşiği ve hata analizi defteri); sonuçlar aynı çıktı.
 
 **Temiz kurulum testi.** Depoyu boş bir klasöre indirip README adımlarıyla kurduk. Linux'ta keşifsel analiz ve K-Means defterlerinin sayısal çıktıları depodakiyle birebir aynı çıktı. *(Windows'ta bütün defterlerle yapılan testin sonucu buraya yazılacak, #17.)*
 
@@ -365,7 +365,7 @@ Sorumuz, bir binanın yalnızca envanter bilgilerine bakarak depremde ağır has
 
 - **Model.** En iyi sonucu rastgele orman verdi: 15 katta 0,866 ± 0,002 ROC-AUC. Hedefimiz 0,80'di, kukla model 0,50'de kalıyor. XGBoost 0,0020, HistGradientBoosting 0,0025, lojistik regresyon 0,0078 geride. Farklar istatistiksel olarak anlamlı ama küçük; basit bir model de işin çoğunu yapıyor.
 - **Test.** Bir kez açtığımız test kümesinde (52.121 bina) rastgele orman 0,870 ROC-AUC aldı (%95 aralık 0,867–0,873). Çapraz doğrulamadan düşük çıkmaması, modelin ezberlemediğini gösteriyor. 0,58 eşiğiyle makro F1 0,783, duyarlılık 0,689: 17.444 ağır hasarlı binanın 12.023'ünü yakaladı, 5.421'ini kaçırdı.
-- **Daha az öznitelik.** 69 yerine oylamayla seçtiğimiz 9 öznitelik kullanınca ROC-AUC yalnızca 0,003 düşüyor.
+- **Daha az öznitelik.** Oylamayı her katta yeniden yapıp 69 yerine ortalama 9,6 öznitelik kullanınca, lojistik regresyonda ROC-AUC yalnızca 0,003 düşüyor.
 - **Konum.** Bölge kodlarını çıkarınca rastgele ormanın ROC-AUC'si 0,866'dan 0,722'ye iniyor. Yalnızca üç bölge koduyla ise 0,833 alıyor. Model büyük ölçüde 2015 depreminin haritasını öğreniyor; başka bir depremde aynı başarıyı beklemiyoruz.
 - **Bölgeler arası fark.** Model, hasarın yaygın olduğu bölgelerde ağır hasarlı binaların neredeyse hepsini yakalıyor, seyrek olduğu bölgelerde çoğunu kaçırıyor. HistGradientBoosting ile 0,5 eşiğinde duyarlılık bir bölgede 0,99, başka bir bölgede 0,06.
 
