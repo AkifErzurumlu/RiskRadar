@@ -66,6 +66,7 @@ Veri depoda yok; [data/README.md](data/README.md) adımlarıyla indirilir.
 
 1. `notebooks/EminAkifErzurumlu_23040301074_RiskRadar_FET445_1.ipynb`: keşifsel veri analizi
 2. `notebooks/EminAkifErzurumlu_23040301074_RiskRadar_FET445_2.ipynb`: L1 ile öznitelik seçimi ve model karşılaştırması
+3. `notebooks/MuhammetEminCapan_23040301106_RiskRadar_FET445_1.ipynb`: filtre yolu ve filtre teknikleri (yaklaşık 20 dakika sürer)
 
 ## Klasörler
 
