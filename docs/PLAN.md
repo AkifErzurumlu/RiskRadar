@@ -68,7 +68,7 @@ Hoca canlı derste 3 kişilik gruptan en az 10 teknik istedi. Her üye kendi gru
 | Gömülü | Emin Akif | L1, rastgele orman önemi, karar ağacı önemi |
 | Sarmalayıcı | Emre | RFE, ileri seçim, geri eleme |
 
-Aynı lojistik regresyon, aynı katlar, 60 bin satırlık ayar örneği. Tüm öznitelikler referanstır. Kaç tekniğin hangi özniteliği seçtiği sayılır; çoğunluğun seçtiği ortak set de kat içinde hesaplanıp denenir.
+Aynı lojistik regresyon, aynı katlar, 60 bin satırlık ayar örneği. Tüm öznitelikler referanstır. Kaç tekniğin hangi özniteliği seçtiği sayılır; ortak set de kat içinde hesaplanıp denenir. Kural: özniteliği değerlendirebilen tekniklerin yarısından fazlası seçtiyse sete girer.
 
 Öznitelik sayısı için üç defterde aynı kural: ayar örneğinde en iyi ROC-AUC'nin en fazla 0,005 altında kalan en küçük küme. Sayıyı bizim verdiğimiz tekniklerde tabloda k = 10 kullanılır; L1 sayısını ceza gücü belirler.
 
