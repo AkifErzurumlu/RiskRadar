@@ -192,6 +192,46 @@ En yüksek ROC-AUC'yi 0,863 ile HistGradientBoosting verdi. Eğitim skoru doğru
 
 **Sınırlar.** Ayar örneğini eğitim verisinin içinden aldığımız için çapraz doğrulama skorları biraz iyimser olabilir. Bu bölümde test kümesini kullanmadık.
 
+### 7.3 Sarmalayıcı yol: RFE, k-NN, XGBoost ve yumuşak oylama (Emre Özkaya)
+
+**Neden bu modeller?** Lojistik regresyon üç yolda da ortak başlangıç noktamız. k-NN hiçbir denklem öğrenmiyor, bir binayı kendisine en çok benzeyen binalara bakarak sınıflandırıyor; bu yüzden diğerlerinden farklı bir bakış getiriyor. XGBoost ağaçları sırayla kuruyor ve her yeni ağaç öncekilerin hatasını azaltmaya çalışıyor. Yumuşak oylama bu üç modelin olasılıklarının ortalamasını alıyor; farklı çalışan modellerin birbirinin hatasını kapatıp kapatmadığını görmek istedik. Alt sınır olarak yine kukla modeli kullandık.
+
+**Öznitelik seçimi.** Sarmalayıcı yöntemler öznitelikleri tek tek değil, bir modelin içinde birlikte değerlendiriyor. RFE tüm özniteliklerle bir lojistik regresyon kuruyor, katsayısı en küçük olanı atıyor ve istenen sayıya inene kadar bunu tekrarlıyor. Öznitelik sayısını ortak kuralla seçtik: en iyi ROC-AUC'nin en fazla 0,005 altında kalan en küçük küme. Ayar örneğinde 5 öznitelik 0,8385, 10 öznitelik 0,8414, 69 öznitelik 0,8450 verdi, biz de 10'da kaldık. Ayar örneğinin tamamında seçilen 10 öznitelik şunlar: üç bölge kodu, iki malzeme sütunu (`has_superstructure_cement_mortar_brick`, `has_superstructure_cement_mortar_stone`), `foundation_type` i, `ground_floor_type` v, `plan_configuration` u, `roof_type` x ve `has_secondary_use`. Ayar örneğindeki 15 katta bunların 8'i her seferinde, `plan_configuration` u 14 katta seçildi. Kararsız olan yalnızca `has_secondary_use`: 5 katta seçildi.
+
+**Neden RFE?** Aynı koşullarda (60 bin satır, 15 kat, 10 öznitelik) ileri seçimi ve geri elemeyi de ölçtük. ROC-AUC RFE'de 0,844, diğer ikisinde 0,845 oldu; süre ise RFE'de 117, ileri seçimde 214, geri elemede 11.189 saniye. RFE neredeyse aynı skoru çok daha ucuza verdiği için modellerde onu kullandık.
+
+**Ayarlar.** Ayarları 60 bin satırlık örnekte, tüm özniteliklerle ve 3 katlı çapraz doğrulamayla aradık. Aynı ayarları RFE'nin seçtiği özniteliklerle de kullandık. Oylamayı ayrıca ayarlamadık; içindeki modeller kendi seçilen ayarlarıyla giriyor.
+
+| Model | Denenen değerler | Seçilen |
+|---|---|---|
+| Lojistik regresyon | `C`: 0,01; 0,1; 1; 10 | 0,1 |
+| k-NN | Komşu sayısı: 5, 25, 51, 101; ağırlık: eşit, uzaklığa göre | 101; uzaklığa göre |
+| XGBoost | Ağaç sayısı: 100, 300; derinlik: 4, 6, 8; öğrenme oranı: 0,1; 0,3 | 300; 4; 0,1 |
+
+**Sınıf dengesizliği.** Lojistik regresyonda `class_weight="balanced"`, XGBoost'ta bunun karşılığı olan `scale_pos_weight=2` kullandık, çünkü ağır hasarlı olmayan binalar ağır hasarlıların yaklaşık iki katı. k-NN'de sınıf ağırlığı yok; onda `imblearn` Pipeline içinde, modelden hemen önce rastgele alt örnekleme yaptık. Oylamada da her model kendi önlemini koruyor.
+
+**Sonuçlar.** Ayarlı modelleri 208.480 satırlık eğitim verisinde aynı 15 katla (5 kat × 3 tekrar) ölçtük. Değerler ortalama ± standart sapmadır.
+
+| Model | Öznitelik | ROC-AUC | PR-AUC | Makro F1 | Duyarlılık | Eğitim ROC-AUC |
+|---|---|---|---|---|---|---|
+| Kukla | – | 0,500 ± 0,000 | 0,335 ± 0,000 | 0,400 ± 0,000 | 0,000 ± 0,000 | 0,500 |
+| Lojistik regresyon | 69 | 0,858 ± 0,002 | 0,782 ± 0,003 | 0,768 ± 0,002 | 0,746 ± 0,003 | 0,882 |
+| Lojistik regresyon | 10 (RFE) | 0,855 ± 0,002 | 0,778 ± 0,003 | 0,766 ± 0,003 | 0,741 ± 0,004 | 0,880 |
+| k-NN | 69 | 0,834 ± 0,002 | 0,745 ± 0,002 | 0,741 ± 0,003 | 0,748 ± 0,004 | 0,945 |
+| k-NN | 10 (RFE) | 0,853 ± 0,002 | 0,775 ± 0,003 | 0,763 ± 0,003 | 0,749 ± 0,004 | 0,879 |
+| XGBoost | 69 | 0,864 ± 0,002 | 0,790 ± 0,002 | 0,770 ± 0,002 | 0,760 ± 0,002 | 0,889 |
+| XGBoost | 10 (RFE) | 0,857 ± 0,002 | 0,782 ± 0,003 | 0,765 ± 0,003 | 0,754 ± 0,004 | 0,880 |
+| Yumuşak oylama | 69 | 0,861 ± 0,002 | 0,784 ± 0,002 | 0,770 ± 0,002 | 0,753 ± 0,003 | 0,917 |
+| Yumuşak oylama | 10 (RFE) | 0,857 ± 0,002 | 0,782 ± 0,003 | 0,766 ± 0,002 | 0,748 ± 0,004 | 0,882 |
+
+En yüksek ROC-AUC'yi 0,864 ile XGBoost verdi. Ağır hasarlı binaların yaklaşık %76'sını yakalıyor ve eğitim skoru doğrulama skorundan 0,025 yüksek. Yumuşak oylama 0,861'de kaldı, yani modelleri birleştirmek tek başına XGBoost'u geçmeye yetmedi. En büyük eğitim–doğrulama farkı 69 öznitelikli k-NN'de: 0,945'e karşı 0,834. Bunun bir nedeni uzaklığa göre ağırlık: model eğitim verisinde ölçülürken binanın kendisi de en yakın komşu olarak karşısına çıkabiliyor.
+
+**Daha az öznitelik yeterli mi?** Modele göre değişiyor. 69 yerine 10 öznitelik kullanınca ROC-AUC lojistik regresyonda 0,0034, yumuşak oylamada 0,0032 düştü; ikisi de 0,005 sınırının altında. XGBoost'ta kayıp 0,0063 ile sınırı aştı, bu yüzden onda tüm öznitelikleri tercih ederiz. k-NN ise 0,019 kazandı ve eğitim–doğrulama farkı 0,111'den 0,026'ya indi. Olası neden, bilgi taşımayan sütunlar çıkınca benzer binaların daha doğru bulunması. Düzeltilmiş eşli t-testine göre dört fark da anlamlı (p < 0,001).
+
+**Ayar ne kazandırdı?** Varsayılan ayarları da aynı 15 katta, sınıf dengesizliği önlemlerini koruyarak ölçtük; yani buradaki farklar yalnızca ayardan geliyor. k-NN 0,795'ten 0,834'e, yumuşak oylama 0,857'den 0,861'e çıktı (p < 0,001). Lojistik regresyonda (p = 0,76) ve XGBoost'ta (p = 0,07) anlamlı bir fark bulmadık.
+
+**Sınırlar.** Ayar örneğini eğitim verisinin içinden aldığımız için çapraz doğrulama skorları biraz iyimser olabilir. RFE öznitelikleri katsayının büyüklüğüne göre eliyor, ama ön işlemede yalnızca 5 sayısal sütun ölçekleniyor; bu, sıralamayı etkilemiş olabilir. Örneğin `age` ileri seçim ve geri elemede her katta seçilirken RFE'de hiç seçilmedi. Ölçeklemenin etkisini ayrıca denemedik. Bu bölümde test kümesini kullanmadık.
+
 ## 8. Doğrulama Protokolü, Ölçütler ve Eşik
 
 ### 8.1 Protokol
