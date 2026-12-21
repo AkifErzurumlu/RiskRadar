@@ -431,3 +431,58 @@ Kümeler iç içe geçiyor (siluet 0,187), bu yüzden onları kesin tipler deği
 - **Yanlış güven.** Az hasarlı bölgelerde modelin "ağır değil" demesi binanın güvenli olduğu anlamına gelmez; oradaki ağır hasarlı binaların çoğunu kaçırıyor. Model, uzman incelemesinin yerine kullanılmamalı.
 - **Adaletsiz öncelik.** Sıralama büyük ölçüde konuma dayandığı için yardım, geçmişte çok hasar gören bölgelere yığılabilir ve diğer bölgelerdeki riskli binalar geri planda kalabilir.
 - **Hesap güvenilirliği.** Çalışma sırasında bir bilgisayarda bellek arızası bulduk. O bilgisayardaki sonuçları kullanmadık, ilgili defterleri başka bir bilgisayarda baştan çalıştırdık.
+
+## 11. Ortam, Depo ve Yeniden Üretme
+
+### 11.1 Ortam
+
+Projeyi Python 3.11 ile geliştirdik. Paket sürümlerini `requirements.txt` dosyasında sabitledik; farklı bir sürüm skorları az da olsa değiştirebilir.
+
+| Paket | Sürüm | Ne için |
+|---|---|---|
+| pandas, NumPy, SciPy | 3.1.2, 2.4.6, 1.17.1 | Veri işleme, istatistik testleri |
+| scikit-learn | 1.9.1 | Ön işleme, modeller, çapraz doğrulama |
+| imbalanced-learn | 0.14.2 | Pipeline içinde alt örnekleme |
+| XGBoost | 3.2.0 | XGBoost modeli |
+| Matplotlib, seaborn | 3.11.2, 0.13.2 | Grafikler |
+| JupyterLab, nbconvert | 4.7.0, 7.18.0 | Defterler |
+
+Ekran kartı gerekmiyor. En uzun iş sarmalayıcı defter (yaklaşık 7 saat, bunun 3 saati geri eleme); filtre defteri yaklaşık 20, coğrafi kodsuz deneme yaklaşık 30 dakika sürüyor.
+
+### 11.2 Depo
+
+Kod, defterler ve belgeler herkese açık: https://github.com/AkifErzurumlu/RiskRadar
+
+| Yol | İçerik |
+|---|---|
+| `src/ortak.py` | Üç üyenin de kullandığı veri yükleme, bölme, ön işleme, katlar ve ölçütler |
+| `src/ortak_set.py` | On teknik tablosu ve ortak öznitelik seti |
+| `src/son_test.py` | Ekip karşılaştırması, eşikler ve tek seferlik test |
+| `notebooks/` | Üyelerin defterleri, çıktılarıyla birlikte |
+| `docs/` | Plan, veri sözlüğü ve rapor taslağı |
+
+`main` dalına doğrudan yazmadık. Her iş ayrı bir dalda yapıldı, pull request ile girdi. Ortak kodu değiştiren işleri diğer üyeler de inceledi. Kod ve metin taslaklarında yapay zekâ araçlarından yararlandık; sonuçları çalıştırıp birbirimizinkini kontrol ettik.
+
+### 11.3 Sonuçları yeniden üretmek
+
+1. Depoyu indirip Python 3.11 ile sanal ortam kurmak ve `requirements.txt` dosyasını yüklemek. Komutlar README'de.
+2. İki CSV dosyasını DrivenData'dan indirip `data/raw/` klasörüne koymak. Yarışma kuralları yeniden dağıtımı yasakladığı için veri depoda yok.
+3. Defterleri README'deki sırayla çalıştırmak.
+
+Rastgelelik içeren her adımda `random_state=42` kullandık. Bölme ve katlar ortak koddan geldiği için herkes aynı binalarla çalışıyor. Bazı ölçümleri farklı bilgisayarlarda yineledik (Naive Bayes'te alt örnekleme, rastgele ormanın 15 katlı skoru, karar eşiği ve hata analizi defteri); sonuçlar aynı çıktı.
+
+**Temiz kurulum testi.** Depoyu boş bir klasöre indirip README adımlarıyla kurduk. Linux'ta keşifsel analiz ve K-Means defterlerinin sayısal çıktıları depodakiyle birebir aynı çıktı. *(Windows'ta bütün defterlerle yapılan testin sonucu buraya yazılacak, #17.)*
+
+## 12. Sonuç
+
+Sorumuz, bir binanın yalnızca envanter bilgilerine bakarak depremde ağır hasar alıp almayacağının öngörülüp öngörülemeyeceğiydi. Cevabımız: bu deprem ve bu bölgeler için büyük ölçüde evet, ama başarının çoğu binanın yapısından değil yerinden geliyor.
+
+- **Model.** En iyi sonucu rastgele orman verdi: 15 katta 0,866 ± 0,002 ROC-AUC. Hedefimiz 0,80'di, kukla model 0,50'de kalıyor. XGBoost 0,0020, HistGradientBoosting 0,0025, lojistik regresyon 0,0078 geride. Farklar istatistiksel olarak anlamlı ama küçük; basit bir model de işin çoğunu yapıyor.
+- **Test.** Bir kez açtığımız test kümesinde (52.121 bina) rastgele orman 0,870 ROC-AUC aldı (%95 aralık 0,867–0,873). Çapraz doğrulamadan düşük çıkmaması, modelin ezberlemediğini gösteriyor. 0,58 eşiğiyle makro F1 0,783, duyarlılık 0,689: 17.444 ağır hasarlı binanın 12.023'ünü yakaladı, 5.421'ini kaçırdı.
+- **Daha az öznitelik.** Oylamayı her katta yeniden yapıp 69 yerine ortalama 9,6 öznitelik kullanınca, lojistik regresyonda ROC-AUC yalnızca 0,003 düşüyor.
+- **Konum.** Bölge kodlarını çıkarınca rastgele ormanın ROC-AUC'si 0,866'dan 0,722'ye iniyor. Yalnızca üç bölge koduyla ise 0,833 alıyor. Model büyük ölçüde 2015 depreminin haritasını öğreniyor; başka bir depremde aynı başarıyı beklemiyoruz.
+- **Bölgeler arası fark.** Model, hasarın yaygın olduğu bölgelerde ağır hasarlı binaların neredeyse hepsini yakalıyor, seyrek olduğu bölgelerde çoğunu kaçırıyor. HistGradientBoosting ile 0,5 eşiğinde duyarlılık bir bölgede 0,99, başka bir bölgede 0,06.
+
+**Ne için kullanılabilir?** Model, 2015 depremindeki hasarın hangi bina özellikleri ve bölgelerle birlikte görüldüğünü özetliyor. Tek bir binanın güvenli olup olmadığına karar vermek için kullanılmamalı; bunun için bir mühendisin yerinde incelemesi gerekir.
+
+**Bundan sonra.** En değerli ek veri, her binanın bulunduğu yerdeki sarsıntı şiddeti ve zemin türü olurdu. Böylece bölge kodunun dolaylı olarak taşıdığı bilgiyi doğrudan kullanıp modeli başka depremlerde sınayabilirdik. İkinci adım, modeli hiç görmediği bölgelerde ölçmek olurdu.
