@@ -160,7 +160,7 @@ Tek bir tekniğe bağlı kalmamak için oylama yaptık. Bir özniteliği, onu de
 | `roof_type` x | Çatı tipi | 7 / 10 |
 | `age` | Bina yaşı | 5 / 9 |
 
-**Neden bu set?** 69 yerine 9 öznitelikle ROC-AUC yalnızca 0,003 düşüyor. Sekiz öznitelik en az yedi teknikten oy aldı, yani seçim tek bir yöntemin tercihi değil. Kalanlar bir mühendise de anlatılabilir: binanın yeri, yaşı, malzemesi, temeli, zemin katı ve çatısı.
+**Neden bu set?** Oylama her katta yeniden yapıldığında, 69 yerine ortalama 9,6 öznitelikle ROC-AUC yalnızca 0,003 düşüyor. Sekiz öznitelik en az yedi teknikten oy aldı, yani seçim tek bir yöntemin tercihi değil. Kalanlar bir mühendise de anlatılabilir: binanın yeri, yaşı, malzemesi, temeli, zemin katı ve çatısı.
 
 Skoru ölçerken oylamayı her katın eğitim bölümünde yeniden yaptık. Dokuz öznitelik 15 katın hepsinde sete girdi. `foundation_type` r de 9 katta girdiği için tablodaki ortalama 9,6.
 
