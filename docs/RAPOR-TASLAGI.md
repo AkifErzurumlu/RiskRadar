@@ -153,9 +153,9 @@ En yüksek ROC-AUC'yi 0,866 ile rastgele orman verdi. Lojistik regresyonun yaln�
 
 ### 7.2 Filtre yolu: karşılıklı bilgi ve topluluk modelleri (Muhammet Emin Çapan)
 
-**Neden bu modeller?** Lojistik regresyon, üç yolun ortak başlangıç noktası. Naive Bayes çok hızlı ve olasılık üreten basit bir model; öznitelikleri birbirinden bağımsız varsayar. AdaBoost, her adımda önceki adımların yanıldığı binalara daha çok ağırlık veren küçük ağaçları sırayla ekler. HistGradientBoosting de ağaçları sırayla ekler ama sayısal değerleri aralıklara böldüğü için 200 binden fazla satırda hızlı çalışır. Alt sınır yine kukla model.
+**Neden bu modeller?** Lojistik regresyon üç yolda da var, bu yüzden ortak başlangıç noktamız. Naive Bayes'i çok hızlı ve basit olduğu için denedik; özniteliklerin birbirinden bağımsız olduğunu varsayıyor. AdaBoost küçük ağaçları sırayla kuruyor ve her adımda önceki yanlışlara daha çok ağırlık veriyor. HistGradientBoosting de ağaçları sırayla ekliyor, ama sayısal değerleri aralıklara böldüğü için 200 binden fazla satırda bile hızlı. Alt sınır olarak yine kukla modeli kullandık.
 
-**Öznitelik seçimi.** Karşılıklı bilgi, bir özniteliğin hedef hakkında ne kadar bilgi taşıdığını doğrusal olmayan ilişkiler dahil ölçer. Seçim `SelectKBest` ile Pipeline içinde, her katta yeniden yapıldı. Karşılıklı bilgiyi tam eğitim katında hesaplamak kat başına yaklaşık 40 saniye sürdüğü için her katın kendi eğitim kısmından rastgele 20 bin satır alıp onda hesapladık; örnek kat içinde alındığı için sızıntı yok. Ortak kuralla (en iyi ROC-AUC'nin en fazla 0,005 altında kalan en küçük küme) `k = 10` seçildi: ayar örneğinde 10 öznitelik 0,841, 69 öznitelik 0,845 verdi. Ayar örneğindeki 15 katta 9 öznitelik her katta seçildi: üç bölge kodu, iki malzeme sütunu (`has_superstructure_mud_mortar_stone`, `has_superstructure_cement_mortar_brick`), `foundation_type` i ve r, `roof_type` x ve `ground_floor_type` v. Onuncu yer katlar arasında değişti (`ground_floor_type` f 12 katta, kat sayısı 2 katta, alan 1 katta). Seçim büyük ölçüde kararlı.
+**Öznitelik seçimi.** Karşılıklı bilgi, bir özniteliğin hedef hakkında ne kadar bilgi taşıdığını ölçüyor ve doğrusal olmayan ilişkileri de görebiliyor. Seçimi `SelectKBest` ile Pipeline içinde, her katta yeniden yaptık. Tam eğitim katında bu hesap kat başına yaklaşık 40 saniye sürdü. Bu yüzden her katın kendi eğitim kısmından rastgele 20 bin satır alıp hesabı onda yaptık; örnek kat içinden geldiği için sızıntı olmuyor. Öznitelik sayısını ortak kuralla seçtik: en iyi ROC-AUC'nin en fazla 0,005 altında kalan en küçük küme. Ayar örneğinde 10 öznitelik 0,841, 69 öznitelik 0,845 verdi, biz de 10'da kaldık. Seçim büyük ölçüde kararlı: 9 öznitelik 15 katın hepsinde seçildi. Bunlar üç bölge kodu, iki malzeme sütunu (`has_superstructure_mud_mortar_stone`, `has_superstructure_cement_mortar_brick`), `foundation_type` i ve r, `roof_type` x ve `ground_floor_type` v. Yalnızca onuncu sıra değişti: 12 katta `ground_floor_type` f, 2 katta kat sayısı, 1 katta alan.
 
 **Ayarlar.** Ayarları 60 bin satırlık örnekte, 3 katlı çapraz doğrulamayla, tüm öznitelikler ve 10 öznitelik için ayrı ayrı aradık.
 
@@ -166,7 +166,7 @@ En yüksek ROC-AUC'yi 0,866 ile rastgele orman verdi. Lojistik regresyonun yaln�
 | AdaBoost | Ağaç sayısı: 50, 200; öğrenme oranı: 0,5; 1 | 200 ve 1 / 200 ve 1 |
 | HistGradientBoosting | Öğrenme oranı: 0,05; 0,1; yaprak sayısı: 31, 63; yaprakta en az örnek: 20, 100 | 0,05, 63, 20 / 0,05, 31, 20 |
 
-**Sınıf dengesizliği.** Lojistik regresyon ve HistGradientBoosting'de `class_weight="balanced"` kullandık. AdaBoost sınıf ağırlığı almadığı için `imblearn` Pipeline içinde, modelden hemen önce rastgele alt örnekleme yaptık. Naive Bayes'te alt örnekleme kullanmadık: bu modelde alt örnekleme yalnızca sınıf önceliğini değiştirip her binanın skoruna aynı sabiti ekler, binaların sırası ve ROC-AUC neredeyse değişmez, yalnızca eşik kayar.
+**Sınıf dengesizliği.** Lojistik regresyon ve HistGradientBoosting'de `class_weight="balanced"` kullandık. AdaBoost'ta bu seçenek yok; onda `imblearn` Pipeline içinde, modelden hemen önce rastgele alt örnekleme yaptık. Naive Bayes'te de sınıf ağırlığı yok, ama alt örneklemeyi bilerek eklemedik. Aynı 15 katta denedik: 69 öznitelikle ROC-AUC 0,814'te kaldı (p = 0,77), duyarlılık 0,927'den 0,946'ya çıktı, makro F1 ise 0,530'dan 0,502'ye düştü. Yani alt örnekleme binaların sırasını değiştirmiyor, modeli yalnızca daha çok "ağır hasar" demeye itiyor.
 
 **Sonuçlar.** Ayarlı modelleri 208.480 satırlık eğitim verisinde aynı 15 katla (5 kat × 3 tekrar) ölçtük. Değerler ortalama ± standart sapmadır.
 
@@ -184,23 +184,23 @@ En yüksek ROC-AUC'yi 0,866 ile rastgele orman verdi. Lojistik regresyonun yaln�
 
 KB: karşılıklı bilgi.
 
-En yüksek ROC-AUC'yi 0,863 ile HistGradientBoosting verdi; eğitim skoru doğrulamadan 0,026 yüksek, ezber belirtisi küçük. Lojistik regresyon yalnızca 0,005 geride. Naive Bayes'in duyarlılığı en yüksek (0,927) ama makro F1'i 0,530: 0,5 eşiğinde binaların çoğuna "ağır hasar" diyor. Bu, eşiğin bu model için uygun olmadığını gösterir; eşik 8. bölümdeki kurala göre kat dışı tahminlerle seçilecek.
+En yüksek ROC-AUC'yi 0,863 ile HistGradientBoosting verdi. Eğitim skoru doğrulama skorundan yalnızca 0,026 yüksek, yani belirgin bir ezber görmüyoruz. Lojistik regresyon da 0,005 geriden geliyor. Naive Bayes ilk bakışta yanıltıcı: duyarlılığı en yüksek (0,927), ama bunu 0,5 eşiğinde binaların çoğuna "ağır hasar" diyerek elde ediyor; makro F1'inin 0,530'da kalması bundan. Bu model kullanılacaksa eşiği 8.3'teki kurala göre ayrıca seçilmeli.
 
-**Daha az öznitelik yeterli mi?** Büyük ölçüde evet. 69 yerine 10 öznitelikle ROC-AUC lojistik regresyonda 0,0036, AdaBoost'ta 0,0030, HistGradientBoosting'de 0,0056 düştü. Düzeltilmiş eşli t-testinde bu farklar anlamlı (p < 0,001) ama pratikte küçük. Naive Bayes ise 10 öznitelikle 0,018 kazandı: birbirine bağlı çok sayıda öznitelik, bağımsızlık varsayan bu modeli bozuyor.
+**Daha az öznitelik yeterli mi?** Büyük ölçüde evet. 69 yerine 10 öznitelik kullanınca ROC-AUC lojistik regresyonda 0,0036, AdaBoost'ta 0,0030, HistGradientBoosting'de 0,0056 düştü. Düzeltilmiş eşli t-testine göre bu farklar gerçek (p < 0,001), ama pratikte küçük. Naive Bayes ise tersine 0,018 kazandı. Bunu bağımsızlık varsayımına bağlıyoruz: 69 öznitelikte aynı bilgiyi taşıyan çok sayıda sütun var ve model bunları ayrı kanıtlar gibi sayıyor.
 
-**Ayar ne kazandırdı?** Ayar örneğinde (3 kat, tüm öznitelikler) varsayılan ayara göre ROC-AUC Naive Bayes'te 0,774'ten 0,802'ye, AdaBoost'ta 0,838'den 0,842'ye, HistGradientBoosting'de 0,8476'dan 0,8485'e çıktı; lojistik regresyonda değişmedi (0,845). Varsayılan ayarları tüm eğitim verisinde ayrıca ölçmedik.
+**Ayar ne kazandırdı?** En çok Naive Bayes'e yaradı: ayar örneğinde (3 kat, tüm öznitelikler) ROC-AUC 0,774'ten 0,802'ye çıktı. AdaBoost 0,838'den 0,842'ye, HistGradientBoosting 0,8476'dan 0,8485'e çıktı, lojistik regresyon 0,845'te kaldı. Varsayılan ayarları tüm eğitim verisinde ayrıca ölçmedik, bu yüzden bu sayılar yalnızca ayar örneği için geçerli.
 
-**Sınırlar.** Ayar örneği eğitim verisinin içinden geldiği için çapraz doğrulama skorları biraz iyimser olabilir. Bu bölümde test kümesi kullanılmadı.
+**Sınırlar.** Ayar örneğini eğitim verisinin içinden aldığımız için çapraz doğrulama skorları biraz iyimser olabilir. Bu bölümde test kümesini kullanmadık.
 
 ## 8. Doğrulama Protokolü, Ölçütler ve Eşik
 
 ### 8.1 Protokol
 
-Veri hedefe göre katmanlı olarak %80 eğitim (208.480 bina) ve %20 test (52.121 bina) diye bölündü (`random_state=42`). Test kümesi bölmeden hemen sonra kilitlendi; yalnızca ekip birlikteyken, kazanan model seçildikten sonra bir kez açılacak.
+Veriyi hedefe göre katmanlı olarak %80 eğitim (208.480 bina) ve %20 test (52.121 bina) diye böldük (`random_state=42`). Test kümesini bölmeden hemen sonra kenara ayırdık. Onu yalnızca kazanan modeli seçtikten sonra, ekip birlikteyken ve bir kez açacağız.
 
-Ayar araması eğitim verisinden katmanlı alınan 60 bin satırda, 3 katlı çapraz doğrulamayla yapıldı. Modeller ise tüm eğitim verisinde aynı 15 katla (tekrarlı katmanlı 5 kat × 3 tekrar) karşılaştırıldı. Üç üye de katları, ön işlemeyi ve ölçütleri ortak koddan (`src/ortak.py`) aldığı için skorlar doğrudan karşılaştırılabilir.
+Ayarları, eğitim verisinden katmanlı aldığımız 60 bin satırda 3 katlı çapraz doğrulamayla aradık. Modelleri ise tüm eğitim verisinde aynı 15 katla (5 kat × 3 tekrar, katmanlı) karşılaştırdık. Üçümüz de katları, ön işlemeyi ve ölçütleri ortak koddan (`src/ortak.py`) aldığımız için skorlarımız doğrudan karşılaştırılabiliyor.
 
-**Sızıntıya karşı önlemler.** Veriden öğrenen her adım (eksik değer doldurma, ölçekleme, one-hot ve hedef kodlama, öznitelik seçimi, alt örnekleme) Pipeline içindedir ve her katta yalnızca o katın eğitim kısmından öğrenir. Bölge kodlarının hedef kodlaması, kendi içinde 5 katlı çapraz uydurmayla yapılır; böylece bir bina kendi etiketini kodlamaya taşımaz. Kontrol için hedef karıştırıldığında ROC-AUC 0,496–0,498'e düştü; hedef kodlama bilerek Pipeline dışında yapıldığında ise 0,730'a çıktı. Yani kontrol sızıntıyı yakalayabiliyor ve ortak kodda sızıntı yok (Emre Özkaya'nın kontrolü, ayar örneği, 3 kat).
+**Sızıntıya karşı önlemler.** Veriden bir şey öğrenen bütün adımlar (boş değer doldurma, ölçekleme, one-hot ve hedef kodlama, öznitelik seçimi, alt örnekleme) Pipeline içinde. Böylece her katta yalnızca o katın eğitim kısmından öğreniyorlar. En riskli adım bölge kodlarının hedef kodlaması, çünkü bir bina kendi sonucunu kodun içine taşıyabilir. Bunu önlemek için kodlamayı kendi içinde 5 katlı çapraz uydurmayla yaptık. Emre bunu ayrıca sınadı (ayar örneği, 3 kat): hedefi karıştırınca ROC-AUC 0,496–0,498'e, yani yazı tura düzeyine indi. Aynı kodlamayı bilerek Pipeline dışında yapınca karışık hedefle bile 0,730 çıktı. Demek ki bu sınama sızıntıyı yakalayabiliyor ve ortak kodumuzda sızıntı bulmadı.
 
 ### 8.2 Ölçütler
 
@@ -212,12 +212,12 @@ Ayar araması eğitim verisinden katmanlı alınan 60 bin satırda, 3 katlı ça
 | Duyarlılık (ağır hasar) | Ağır hasarlı binaların kaçını yakaladığımızı gösterir; kaçırılan bina en pahalı hatadır. |
 | Eğitim ROC-AUC | Doğrulama skoruyla farkı ezberi gösterir. |
 
-Doğruluğu (accuracy) tek başına raporlamadık: her binaya "ağır hasar yok" diyen model bile %66,5 doğruluk verir.
+Doğruluğu (accuracy) tek başına vermedik, çünkü her binaya "ağır hasar yok" diyen bir model bile %66,5 doğruluk alır.
 
-**Fark gerçek mi?** Aynı katlarda ölçülen iki modelin kat skorları birbirinden bağımsız değildir; katlardaki eğitim kümeleri büyük ölçüde örtüşür. Bu yüzden düzeltilmiş eşli t-testi (Nadeau ve Bengio, 2003) kullandık: t = d̄ / √((1/J + n_test/n_eğitim) · s²). Burada d̄ ve s² kat farklarının ortalaması ve varyansı, J = 15 kat sayısı, n_test/n_eğitim = 1/4'tür. p > 0,05 ise iki model berabere sayılır ve basit olan seçilir.
+**Fark gerçek mi?** İki modeli aynı katlarda ölçünce kat skorları birbirinden bağımsız olmuyor, çünkü katların eğitim kümeleri büyük ölçüde aynı binalardan oluşuyor. Normal t-testi bunu hesaba katmaz ve küçük farkları olduğundan daha kesin gösterir. Bu yüzden düzeltilmiş eşli t-testini (Nadeau ve Bengio, 2003) kullandık: t = d̄ / √((1/J + n_test/n_eğitim) · s²). Burada d̄ ve s² kat farklarının ortalaması ve varyansı, J = 15 kat sayısı, n_test/n_eğitim = 1/4. p > 0,05 çıkarsa iki modeli berabere sayıp basit olanı seçiyoruz.
 
 ### 8.3 Karar eşiği
 
-Olasılığı "ağır hasar" kararına çeviren eşik test kümesinde değil, eğitim verisindeki kat dışı tahminlerde seçilir. Her bina, 5 katlı katmanlı çapraz doğrulamada içinde olmadığı katta eğitilen modelle tahmin edilir. Ardından 0,05 ile 0,95 arasındaki eşikler 0,01 adımla denenir ve makro F1'i en yüksek yapan eşik seçilir (planda "en yüksek F1" olarak geçen kural). Kazanan modelin eşiği test adımında (#13) seçilecek ve buraya yazılacak.
+Model bir olasılık veriyor; bunu "ağır hasar" kararına çevirmek için bir eşik gerekiyor. Eşiği test kümesinde seçersek test skoru artık tarafsız olmaz. Bu yüzden eğitim verisindeki kat dışı tahminleri kullanıyoruz: her binayı, o binayı hiç görmemiş bir model tahmin ediyor (5 kat, katmanlı). Sonra 0,05 ile 0,95 arasındaki eşikleri 0,01 adımla deneyip makro F1'i en yüksek yapanı alıyoruz; planda "en yüksek F1" diye geçen kural bu. Kazanan modelin eşiğini test adımında (#13) seçip buraya yazacağız.
 
 **Kaynak.** Nadeau, C. ve Bengio, Y. (2003). Inference for the generalization error. *Machine Learning*, 52(3), 239–281. https://doi.org/10.1023/A:1024068626366
