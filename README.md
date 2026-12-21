@@ -74,7 +74,7 @@ Veri depoda yok; [data/README.md](data/README.md) adımlarıyla indirilir.
 | Yol | İçerik |
 |---|---|
 | `data/` | Ham veri (yalnızca kendi bilgisayarında) |
-| `src/` | Ortak kod (`ortak.py`: veri yükleme, bölme, ön işleme, katlar, ölçütler) |
+| `src/` | Ortak kod (`ortak.py`: veri yükleme, bölme, ön işleme, katlar, ölçütler; `ortak_set.py`: 10 teknik tablosu ve ortak öznitelik seti, yaklaşık 6 dakika) |
 | `notebooks/` | Üyelerin not defterleri |
 | `docs/` | Plan, GitHub rehberi ve veri sözlüğü |
 | `AGENTS.md` | Yapay zekâ kuralları. `CLAUDE.md` ve `GEMINI.md` buraya yönlendirir |

@@ -110,6 +110,62 @@ Yüksek korelasyonlu (|r| > 0,95) sayısal sütunlardan birini atmayı planlamı
 
 **Şekil 2.** Bölgesel ağır hasar oranları yaklaşık %9 ile %81 arasında değişiyor. Konumun bu depreme özgü etkisini araştırmak için modelleri coğrafi kodlar olmadan da karşılaştıracağız.
 
+## 6. Veri Hazırlığı ve Öznitelik Seçimi
+
+### 6.1 Veri hazırlığı
+
+Bütün modeller aynı hazırlık adımlarından geçti. Adımlar Pipeline içinde olduğu için her katta yalnızca o katın eğitim bölümünden öğreniliyor (8.1).
+
+| Sütunlar | Yapılan işlem |
+|---|---|
+| 5 sayısal sütun | Boş yaşlar medyanla dolduruldu. Doğrusal ve uzaklık tabanlı modellerde ölçeklendi, ağaçlarda ölçeklenmedi. |
+| 23 adet 0/1 sütun | Olduğu gibi bırakıldı. Biri, yaşın bilinmediğini gösteren `yas_bilinmiyor`. |
+| 8 kategorik sütun | One-hot kodlandı ve 38 sütuna dönüştü. |
+| 3 bölge kodu | Hedef kodlandı: her kod, o bölgedeki ağır hasar oranına yaklaşan bir sayıya çevrildi. |
+
+Sonuçta 39 sütundan 69 öznitelik elde ettik. Bölge kodlarında one-hot kullanmadık, çünkü üçüncü seviyede binlerce farklı kod var.
+
+### 6.2 On tekniğin karşılaştırması
+
+Üç aileden toplam on teknik denedik. Hepsini aynı koşulda ölçtük: 60 bin satırlık ayar örneği, aynı 15 kat ve aynı lojistik regresyon. Sayısını bizim belirlediğimiz tekniklerde 10 öznitelik tuttuk; L1'de sayıyı ceza gücü belirliyor.
+
+| Aile | Teknik | Öznitelik | ROC-AUC | PR-AUC | Makro F1 | Duyarlılık | ROC-AUC farkı |
+|---|---|---|---|---|---|---|---|
+| – | Tüm öznitelikler | 69 | 0,847 ± 0,003 | 0,765 | 0,757 | 0,739 | – |
+| Filtre | Karşılıklı bilgi | 10 | 0,844 ± 0,003 | 0,760 | 0,754 | 0,733 | −0,0037 |
+| Filtre | ANOVA F | 10 | 0,844 ± 0,003 | 0,760 | 0,754 | 0,733 | −0,0038 |
+| Filtre | Hedefle korelasyon | 10 | 0,844 ± 0,003 | 0,760 | 0,754 | 0,733 | −0,0038 |
+| Filtre | χ² (yalnızca 0/1 sütunlar) | 10 | 0,612 ± 0,005 | 0,394 | 0,483 | 0,932 | −0,2359 |
+| Gömülü | L1 lojistik regresyon | 14,3 | 0,846 ± 0,003 | 0,763 | 0,756 | 0,738 | −0,0019 |
+| Gömülü | Rastgele orman önemi | 10 | 0,844 ± 0,003 | 0,761 | 0,755 | 0,738 | −0,0034 |
+| Gömülü | Karar ağacı önemi | 10 | 0,844 ± 0,003 | 0,761 | 0,754 | 0,735 | −0,0035 |
+| Sarmalayıcı | RFE | 10 | 0,844 ± 0,003 | 0,760 | 0,755 | 0,732 | −0,0034 |
+| Sarmalayıcı | İleri seçim | 10 | 0,845 ± 0,003 | 0,762 | 0,756 | 0,738 | −0,0025 |
+| Sarmalayıcı | Geri eleme | 10 | 0,845 ± 0,003 | 0,762 | 0,755 | 0,736 | −0,0025 |
+| Ekip | **Ortak set** | 9,6 | 0,844 ± 0,003 | 0,761 | 0,754 | 0,736 | −0,0031 |
+
+Düzeltilmiş eşli t-testine göre bütün farklar anlamlı (p < 0,001), ama χ² dışındakiler kabul ettiğimiz 0,005 sınırının içinde. χ² yalnızca 0/1 sütunları puanlayabildiği için en bilgili sütunlar olan bölge kodlarını göremedi. Duyarlılığının yüksek olması da yanıltıcı: çoğu binaya "ağır hasar" diyor ve makro F1'i 0,483'te kalıyor.
+
+### 6.3 Seçilen ortak set ve gerekçesi
+
+Tek bir tekniğe bağlı kalmamak için oylama yaptık. Bir özniteliği, onu değerlendirebilen tekniklerin yarısından fazlası seçtiyse sete aldık. χ² yaşa ve bölge kodlarına oy veremediği için bu sütunlarda dokuz tekniğin en az beşini, 0/1 sütunlarda on tekniğin en az altısını aradık. Bir teknik, özniteliği 15 katın en az 8'inde seçtiyse oyunu saydık.
+
+| Öznitelik | Anlamı | Oy |
+|---|---|---|
+| `ground_floor_type` v | Zemin kat tipi | 10 / 10 |
+| `geo_level_1_id`, `geo_level_2_id`, `geo_level_3_id` | Üç seviyede konum | 9 / 9 |
+| `has_superstructure_cement_mortar_brick` | Çimento harçlı tuğla | 9 / 10 |
+| `has_superstructure_mud_mortar_stone` | Çamur harçlı taş | 8 / 10 |
+| `foundation_type` i | Temel tipi | 7 / 10 |
+| `roof_type` x | Çatı tipi | 7 / 10 |
+| `age` | Bina yaşı | 5 / 9 |
+
+**Neden bu set?** 69 yerine 9 öznitelikle ROC-AUC yalnızca 0,003 düşüyor. Sekiz öznitelik en az yedi teknikten oy aldı, yani seçim tek bir yöntemin tercihi değil. Kalanlar bir mühendise de anlatılabilir: binanın yeri, yaşı, malzemesi, temeli, zemin katı ve çatısı.
+
+Skoru ölçerken oylamayı her katın eğitim bölümünde yeniden yaptık. Dokuz öznitelik 15 katın hepsinde sete girdi. `foundation_type` r de 9 katta girdiği için tablodaki ortalama 9,6.
+
+**Sınırlar.** Yaş sınırda girdi. İlk kuralımız (on tekniğin altısı) χ²'nin yaşa oy veremediğini hesaba katmıyordu; kuralı yeni skoru ölçmeden önce düzelttik. Karşılıklı bilgi, ANOVA F ve korelasyon neredeyse aynı öznitelikleri seçiyor, bu yüzden üç oyları birbirinden bağımsız değil. Geri elemenin yalnızca toplam kat sayıları elimizde olduğundan taban alanının bazı katlardaki oyu belirsiz. En çok sayıldığında ortalama 10,0 öznitelik ve −0,0029 fark çıkıyor, yani sonuç değişmiyor.
+
 ## 7. Modelleme
 
 ### 7.1 Gömülü yol: L1 ve ağaç modelleri (Emin Akif Erzurumlu)
