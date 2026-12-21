@@ -109,3 +109,44 @@ Yüksek korelasyonlu (|r| > 0,95) sayısal sütunlardan birini atmayı planlamı
 ![Eğitim verisinde bölgelere göre ağır hasar oranları](sekiller/bolge.png)
 
 **Şekil 2.** Bölgesel ağır hasar oranları yaklaşık %9 ile %81 arasında değişiyor. Konumun bu depreme özgü etkisini araştırmak için modelleri coğrafi kodlar olmadan da karşılaştıracağız.
+
+## 7. Modelleme
+
+### 7.1 Gömülü yol: L1 ve ağaç modelleri (Emin Akif Erzurumlu)
+
+**Neden bu modeller?** Lojistik regresyon yorumlaması kolay bir başlangıç noktası. Karar ağacı, eşik etkilerini ve değişkenlerin birlikte etkisini yakalayabiliyor. Rastgele orman ve Extra Trees çok sayıda ağacın tahminini birleştirerek tek ağacın kararsızlığını azaltıyor. Alt sınır olarak herkese aynı olasılığı veren kukla modeli kullandık.
+
+**Öznitelik seçimi.** L1 cezası etkisi zayıf özniteliklerin katsayısını sıfıra indirir; böylece seçim modelin eğitimi sırasında yapılır. Ceza gücünü belirleyen `C` için altı değer denedik ve en iyi ROC-AUC'nin en fazla 0,005 altında kalan en küçük değeri aldık (`C = 0,005`). Tüm eğitim verisindeki 15 katta 69 öznitelikten ortalama 21,6'sı kaldı. Bunların 19'u her katta seçildi, 44 öznitelik ise hiç seçilmedi. Seçimin büyük kısmı bu yüzden kararlı.
+
+**Ayarlar.** Ayarları 60 bin satırlık örnekte, tüm özniteliklerle ve 3 katlı çapraz doğrulamayla aradık. Aynı ayarları seçilen özniteliklerle de kullandık.
+
+| Model | Denenen değerler | Seçilen |
+|---|---|---|
+| Lojistik regresyon | `C`: 0,01; 0,1; 1; 10 | `C` = 0,1 |
+| Karar ağacı | Derinlik: 6, 10, 15, sınırsız; yaprakta en az örnek: 1, 20, 100, 300 | 15; 300 |
+| Rastgele orman (200 ağaç) | Yaprakta en az örnek: 1, 2, 5, 20; bölünmede öznitelik: karekök, 0,3 | 5; karekök |
+| Extra Trees (200 ağaç) | Rastgele ormanla aynı | 20; 0,3 |
+
+**Sınıf dengesizliği.** Ağır hasarlı binalar verinin üçte biri olduğu için dört modelde de `class_weight="balanced"` kullandık. Satır silmedik ya da çoğaltmadık.
+
+**Sonuçlar.** Ayarlı modelleri 208.480 satırlık eğitim verisinde aynı 15 katla (5 kat × 3 tekrar) ölçtük. Ön işleme, seçim ve model her katta yalnızca o katın eğitim bölümünden öğrendi. Değerler ortalama ± standart sapmadır.
+
+| Model | Öznitelik | ROC-AUC | PR-AUC | Makro F1 | Duyarlılık | Eğitim ROC-AUC |
+|---|---|---|---|---|---|---|
+| Kukla | – | 0,500 ± 0,000 | 0,335 ± 0,000 | 0,400 ± 0,000 | 0,000 ± 0,000 | 0,500 |
+| Lojistik regresyon | 69 | 0,858 ± 0,002 | 0,782 ± 0,003 | 0,768 ± 0,002 | 0,746 ± 0,003 | 0,882 |
+| Lojistik regresyon | 21,6 (L1) | 0,858 ± 0,002 | 0,781 ± 0,003 | 0,768 ± 0,002 | 0,746 ± 0,004 | 0,882 |
+| Karar ağacı | 69 | 0,853 ± 0,002 | 0,775 ± 0,003 | 0,763 ± 0,003 | 0,745 ± 0,004 | 0,878 |
+| Karar ağacı | 21,6 (L1) | 0,853 ± 0,002 | 0,775 ± 0,003 | 0,763 ± 0,003 | 0,745 ± 0,005 | 0,878 |
+| Rastgele orman | 69 | 0,866 ± 0,002 | 0,793 ± 0,003 | 0,775 ± 0,003 | 0,745 ± 0,003 | 0,910 |
+| Rastgele orman | 21,6 (L1) | 0,865 ± 0,002 | 0,791 ± 0,003 | 0,775 ± 0,003 | 0,741 ± 0,004 | 0,909 |
+| Extra Trees | 69 | 0,864 ± 0,002 | 0,791 ± 0,002 | 0,772 ± 0,003 | 0,748 ± 0,004 | 0,896 |
+| Extra Trees | 21,6 (L1) | 0,862 ± 0,002 | 0,788 ± 0,003 | 0,770 ± 0,003 | 0,749 ± 0,004 | 0,890 |
+
+En yüksek ROC-AUC'yi 0,866 ile rastgele orman verdi. Lojistik regresyonun yalnızca 0,008 geride kalması, bilginin büyük bölümünün basit bir modelle de yakalanabildiğini gösteriyor. Rastgele ormanın eğitim skoru doğrulama skorundan 0,044 yüksek; bu, dört model içindeki en büyük fark.
+
+**Daha az öznitelik yeterli mi?** Büyük ölçüde evet. Seçimden sonra ROC-AUC lojistik regresyonda 0,0005, rastgele ormanda 0,0011, Extra Trees'te 0,0014 düştü. Düzeltilmiş eşli t-testinde bu üç fark anlamlı (p ≤ 0,001) ama pratikte küçük. Karar ağacında anlamlı bir fark bulmadık (p = 0,899).
+
+**Ayar ne kazandırdı?** Aynı katlarda scikit-learn'ün varsayılan ayarlarını da ölçtük. ROC-AUC karar ağacında 0,696'dan 0,853'e, Extra Trees'te 0,851'den 0,864'e, rastgele ormanda 0,860'tan 0,866'ya çıktı. Lojistik regresyonda ROC-AUC değişmedi (p = 0,718), duyarlılık ise 0,614'ten 0,746'ya yükseldi. Varsayılan modellerde sınıf ağırlığı olmadığı için kazancın tamamını ayar aramasına bağlayamayız.
+
+**Sınırlar.** Ayar örneği eğitim verisinin içinden geldiği için çapraz doğrulama skorları biraz iyimser olabilir. Bu bölümde test kümesi kullanılmadı; kesin sonuç test adımında verilecek.
