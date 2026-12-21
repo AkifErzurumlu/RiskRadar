@@ -66,7 +66,7 @@ Veri depoda yok; [data/README.md](data/README.md) adımlarıyla indirilir.
 
 1. `notebooks/EminAkifErzurumlu_23040301074_RiskRadar_FET445_1.ipynb`: keşifsel veri analizi
 2. `notebooks/EminAkifErzurumlu_23040301074_RiskRadar_FET445_2.ipynb`: L1 ile öznitelik seçimi ve model karşılaştırması
-4. `notebooks/EmreOzkaya_23040301052_RiskRadar_FET445_1.ipynb`: sarmalayıcı yol (RFE, ileri seçim, geri eleme) ve modeller (birkaç saat sürer; kesin süre tam çalıştırmadan sonra yazılacak)
+4. `notebooks/EmreOzkaya_23040301052_RiskRadar_FET445_1.ipynb`: sarmalayıcı yol (RFE, ileri seçim, geri eleme) ve modeller (yaklaşık 7 saat sürer; en uzunu geri eleme, yaklaşık 3 saat)
 
 ## Klasörler
 
