@@ -1,0 +1,221 @@
+{
+  "kazanan": "Rastgele orman",
+  "bina_sayisi": 52121,
+  "modeller": {
+    "Kukla": {
+      "esik": 0.5,
+      "skor": {
+        "ROC-AUC": 0.5,
+        "PR-AUC": 0.3347,
+        "F1 makro": 0.3995,
+        "Recall": 0.0
+      },
+      "aralik_95": {
+        "ROC-AUC": [
+          0.5,
+          0.5
+        ],
+        "PR-AUC": [
+          0.3306,
+          0.3386
+        ],
+        "F1 makro": [
+          0.3981,
+          0.401
+        ],
+        "Recall": [
+          0.0,
+          0.0
+        ]
+      },
+      "esik_0_5": {
+        "ROC-AUC": 0.5,
+        "PR-AUC": 0.3347,
+        "F1 makro": 0.3995,
+        "Recall": 0.0
+      },
+      "karisiklik_matrisi": [
+        [
+          34677,
+          0
+        ],
+        [
+          17444,
+          0
+        ]
+      ]
+    },
+    "Lojistik regresyon": {
+      "esik": 0.59,
+      "skor": {
+        "ROC-AUC": 0.861,
+        "PR-AUC": 0.7841,
+        "F1 makro": 0.7761,
+        "Recall": 0.6848
+      },
+      "aralik_95": {
+        "ROC-AUC": [
+          0.8575,
+          0.8644
+        ],
+        "PR-AUC": [
+          0.7786,
+          0.7902
+        ],
+        "F1 makro": [
+          0.7723,
+          0.7801
+        ],
+        "Recall": [
+          0.6782,
+          0.6912
+        ]
+      },
+      "esik_0_5": {
+        "ROC-AUC": 0.861,
+        "PR-AUC": 0.7841,
+        "F1 makro": 0.7701,
+        "Recall": 0.7521
+      },
+      "karisiklik_matrisi": [
+        [
+          29889,
+          4788
+        ],
+        [
+          5499,
+          11945
+        ]
+      ]
+    },
+    "Rastgele orman": {
+      "esik": 0.58,
+      "skor": {
+        "ROC-AUC": 0.87,
+        "PR-AUC": 0.7966,
+        "F1 makro": 0.7826,
+        "Recall": 0.6892
+      },
+      "aralik_95": {
+        "ROC-AUC": [
+          0.8668,
+          0.8734
+        ],
+        "PR-AUC": [
+          0.7912,
+          0.8027
+        ],
+        "F1 makro": [
+          0.7787,
+          0.7865
+        ],
+        "Recall": [
+          0.6822,
+          0.6958
+        ]
+      },
+      "esik_0_5": {
+        "ROC-AUC": 0.87,
+        "PR-AUC": 0.7966,
+        "F1 makro": 0.7788,
+        "Recall": 0.7557
+      },
+      "karisiklik_matrisi": [
+        [
+          30136,
+          4541
+        ],
+        [
+          5421,
+          12023
+        ]
+      ]
+    },
+    "HistGradientBoosting": {
+      "esik": 0.59,
+      "skor": {
+        "ROC-AUC": 0.867,
+        "PR-AUC": 0.7922,
+        "F1 makro": 0.7807,
+        "Recall": 0.693
+      },
+      "aralik_95": {
+        "ROC-AUC": [
+          0.8637,
+          0.8705
+        ],
+        "PR-AUC": [
+          0.7868,
+          0.7982
+        ],
+        "F1 makro": [
+          0.7769,
+          0.7847
+        ],
+        "Recall": [
+          0.6862,
+          0.6994
+        ]
+      },
+      "esik_0_5": {
+        "ROC-AUC": 0.867,
+        "PR-AUC": 0.7922,
+        "F1 makro": 0.7733,
+        "Recall": 0.7634
+      },
+      "karisiklik_matrisi": [
+        [
+          29943,
+          4734
+        ],
+        [
+          5355,
+          12089
+        ]
+      ]
+    },
+    "XGBoost": {
+      "esik": 0.59,
+      "skor": {
+        "ROC-AUC": 0.8675,
+        "PR-AUC": 0.7935,
+        "F1 makro": 0.7797,
+        "Recall": 0.6979
+      },
+      "aralik_95": {
+        "ROC-AUC": [
+          0.8642,
+          0.871
+        ],
+        "PR-AUC": [
+          0.7882,
+          0.7994
+        ],
+        "F1 makro": [
+          0.7761,
+          0.7835
+        ],
+        "Recall": [
+          0.6913,
+          0.7043
+        ]
+      },
+      "esik_0_5": {
+        "ROC-AUC": 0.8675,
+        "PR-AUC": 0.7935,
+        "F1 makro": 0.7713,
+        "Recall": 0.7687
+      },
+      "karisiklik_matrisi": [
+        [
+          29774,
+          4903
+        ],
+        [
+          5269,
+          12175
+        ]
+      ]
+    }
+  }
+}
