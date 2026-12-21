@@ -69,6 +69,7 @@ Veri depoda yok; [data/README.md](data/README.md) adımlarıyla indirilir.
 3. `notebooks/MuhammetEminCapan_23040301106_RiskRadar_FET445_1.ipynb`: filtre yolu ve filtre teknikleri (yaklaşık 20 dakika sürer)
 4. `notebooks/EmreOzkaya_23040301052_RiskRadar_FET445_1.ipynb`: sarmalayıcı yol (RFE, ileri seçim, geri eleme) ve modeller (Emin Akif'in bilgisayarında yaklaşık 7 saat sürdü; en uzunu geri eleme, yaklaşık 3 saat)
 5. `notebooks/EmreOzkaya_23040301052_RiskRadar_FET445_2.ipynb`: K-Means risk profilleri (yaklaşık 1 dakika sürer)
+6. `notebooks/MuhammetEminCapan_23040301106_RiskRadar_FET445_2.ipynb`: coğrafi kodsuz deneme ve bölge bazında başarı (yaklaşık 30 dakika sürer)
 
 ## Klasörler
 
