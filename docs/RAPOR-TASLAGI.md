@@ -292,7 +292,7 @@ En yüksek ROC-AUC'yi 0,864 ile XGBoost verdi. Ağır hasarlı binaların yakla�
 
 ### 8.1 Protokol
 
-Veriyi hedefe göre katmanlı olarak %80 eğitim (208.480 bina) ve %20 test (52.121 bina) diye böldük (`random_state=42`). Test kümesini bölmeden hemen sonra kenara ayırdık. Onu yalnızca kazanan modeli seçtikten sonra, ekip birlikteyken ve bir kez açacağız.
+Veriyi hedefe göre katmanlı olarak %80 eğitim (208.480 bina) ve %20 test (52.121 bina) diye böldük (`random_state=42`). Test kümesini bölmeden hemen sonra kenara ayırdık. Onu kazanan modeli ve eşiği dondurduktan sonra, üçümüzün onayıyla ve yalnızca bir kez açtık.
 
 Ayarları, eğitim verisinden katmanlı aldığımız 60 bin satırda 3 katlı çapraz doğrulamayla aradık. Modelleri ise tüm eğitim verisinde aynı 15 katla (5 kat × 3 tekrar, katmanlı) karşılaştırdık. Üçümüz de katları, ön işlemeyi ve ölçütleri ortak koddan (`src/ortak.py`) aldığımız için skorlarımız doğrudan karşılaştırılabiliyor.
 
@@ -314,9 +314,123 @@ Doğruluğu (accuracy) tek başına vermedik, çünkü her binaya "ağır hasar 
 
 ### 8.3 Karar eşiği
 
-Model bir olasılık veriyor; bunu "ağır hasar" kararına çevirmek için bir eşik gerekiyor. Eşiği test kümesinde seçersek test skoru artık tarafsız olmaz. Bu yüzden eğitim verisindeki kat dışı tahminleri kullanıyoruz: her binayı, o binayı hiç görmemiş bir model tahmin ediyor (5 kat, katmanlı). Sonra 0,05 ile 0,95 arasındaki eşikleri 0,01 adımla deneyip makro F1'i en yüksek yapanı alıyoruz; planda "en yüksek F1" diye geçen kural bu. Kazanan modelin eşiğini test adımında (#13) seçip buraya yazacağız.
+Model bir olasılık veriyor; bunu "ağır hasar" kararına çevirmek için bir eşik gerekiyor. Eşiği test kümesinde seçersek test skoru artık tarafsız olmaz. Bu yüzden eğitim verisindeki kat dışı tahminleri kullanıyoruz: her binayı, o binayı hiç görmemiş bir model tahmin ediyor (5 kat, katmanlı). Sonra 0,05 ile 0,95 arasındaki eşikleri 0,01 adımla deneyip makro F1'i en yüksek yapanı alıyoruz; planda "en yüksek F1" diye geçen kural bu. Kazanan rastgele ormanda bu kural **0,58** eşiğini verdi.
+
+| Eşik (kat dışı tahmin) | Makro F1 | Duyarlılık | Kesinlik |
+|---|---|---|---|
+| 0,50 | 0,774 | 0,744 | 0,675 |
+| **0,58** | 0,781 | 0,681 | 0,727 |
+
+Bunun bir bedeli var: 0,58, makro F1'i biraz artırırken duyarlılığı 0,062 düşürüyor. Kaçırılan binayı en pahalı hata saydığımız için sahada 0,50 ya da daha düşük bir eşik daha uygun olabilir. Yine de kuralı sonuçları görmeden önce koyduğumuz için değiştirmedik; testte iki eşiği de raporluyoruz.
 
 **Kaynak.** Nadeau, C. ve Bengio, Y. (2003). Inference for the generalization error. *Machine Learning*, 52(3), 239–281. https://doi.org/10.1023/A:1024068626366
+
+## 9. Sonuçlar, Hata Analizi ve Yorumlama
+
+### 9.1 Ekip karşılaştırması
+
+Her üyenin en yüksek ROC-AUC'yi veren modelini, ortak lojistik regresyonu ve kukla modeli aynı 15 katta karşılaştırdık. Hepsi 69 öznitelik kullanıyor.
+
+| Model | Üye | ROC-AUC (ÇD) | Rastgele ormandan farkı | Eğitim ROC-AUC |
+|---|---|---|---|---|
+| **Rastgele orman** | Emin Akif | **0,866 ± 0,002** | – | 0,910 |
+| XGBoost | Emre | 0,864 ± 0,002 | −0,0020 | 0,889 |
+| HistGradientBoosting | Muhammet Emin | 0,863 ± 0,002 | −0,0025 | 0,889 |
+| Lojistik regresyon | Ortak | 0,858 ± 0,002 | −0,0078 | 0,882 |
+| Kukla | Ortak | 0,500 ± 0,000 | – | 0,500 |
+
+Düzeltilmiş eşli t-testinde rastgele ormanın üç modele karşı farkı da anlamlı (p < 0,001). Berabere çıkan model olmadığı için kazanan rastgele orman. Farklar yine de küçük: lojistik regresyon yalnızca 0,008 geride.
+
+### 9.2 Test sonucu
+
+Modelleri ve eşikleri dondurup test kümesini bir kez açtık (52.121 bina). Köşeli parantez içindekiler, binaları 1000 kez yeniden örnekleyerek bulduğumuz %95 bootstrap aralığı.
+
+| Model | Eşik | ROC-AUC | PR-AUC | Makro F1 | Duyarlılık |
+|---|---|---|---|---|---|
+| **Rastgele orman** | 0,58 | **0,870** [0,867; 0,873] | 0,797 | 0,783 | 0,689 |
+| XGBoost | 0,59 | 0,868 [0,864; 0,871] | 0,793 | 0,780 | 0,698 |
+| HistGradientBoosting | 0,59 | 0,867 [0,864; 0,871] | 0,792 | 0,781 | 0,693 |
+| Lojistik regresyon | 0,59 | 0,861 [0,858; 0,864] | 0,784 | 0,776 | 0,685 |
+| Kukla | 0,50 | 0,500 | 0,335 | 0,400 | 0,000 |
+
+Rastgele orman 0,80 hedefini geçti. Test skoru çapraz doğrulama skoruna (0,866) çok yakın; bu, seçimlerimizin eğitim verisine aşırı uymadığını gösteriyor. Rastgele orman 0,50 eşiğiyle testte 0,756 duyarlılık ve 0,779 makro F1 veriyor.
+
+### 9.3 Hata analizi
+
+Testte rastgele ormanın karışıklık matrisi:
+
+| | Tahmin: ağır değil | Tahmin: ağır |
+|---|---|---|
+| **Gerçek: ağır değil** | 30.136 | 4.541 (yanlış alarm) |
+| **Gerçek: ağır** | 5.421 (kaçırılan) | 12.023 |
+
+Hataların nerede toplandığını test kümesine yeniden bakmadan, eğitim verisindeki kat dışı tahminlerle inceledik. Hata oranları iki tarafta da benzer: duyarlılık 0,681 ve 0,689, yanlış alarm oranı 0,129 ve 0,131.
+
+| Büyük bölgedeki ağır hasar oranı | Bölge | Bina | Duyarlılık | Yanlış alarm oranı | ROC-AUC |
+|---|---|---|---|---|---|
+| %15'ten az | 11 | 60.246 | 0,063 | 0,006 | 0,759 |
+| %15–30 | 10 | 45.562 | 0,351 | 0,064 | 0,778 |
+| %30–50 | 6 | 55.509 | 0,691 | 0,208 | 0,825 |
+| %50'den çok | 4 | 47.163 | 0,922 | 0,506 | 0,848 |
+
+**En önemli zayıflık bu.** Model, hasarın seyrek olduğu bölgelerde ağır hasarlı binaların çoğunu kaçırıyor; yaygın olduğu bölgelerde ise ağır hasarlı olmayanların yarısına "ağır" diyor. Kaçırılan binaların %59'u, hasar oranı %30'un altındaki bölgelerde. Benzer bir durum yapı tipinde de var: ağır hasarın seyrek olduğu (%5,5) çimento harçlı tuğla binalarda duyarlılık yalnızca 0,116.
+
+Hataların çoğu kıl payı değil. Kaçırılan binaların yalnızca %25'inin olasılığı eşiğe 0,10'dan yakın. Yani eşiği biraz indirmek sorunun küçük bir kısmını çözer.
+
+### 9.4 Model neye dayanıyor?
+
+Bunu iki yoldan ölçtük ve ikisi de aynı yeri gösterdi: **konum**.
+
+**Permütasyon önemi.** Bir bilgiyi binalar arasında karıştırıp ROC-AUC'nin ne kadar düştüğüne baktık. Üç bölge kodunu birlikte karıştırınca düşüş 0,298. Sonra yapı malzemesi (0,009), zemin kat tipi (0,005) ve yaş (0,004) geliyor. Kodları birlikte karıştırdık, çünkü tek tek karıştırınca model ötekilerden yararlanıyor ve konum olduğundan önemsiz görünüyor.
+
+**Bölge kodları olmadan yeniden eğitme.**
+
+| Model (ROC-AUC, 15 kat) | Tüm öznitelikler | Bölge kodları olmadan | Yalnızca bölge kodları |
+|---|---|---|---|
+| Rastgele orman | 0,866 | 0,722 | 0,833 |
+| HistGradientBoosting | 0,863 | 0,716 | 0,841 |
+| Lojistik regresyon | 0,858 | 0,682 | 0,839 |
+
+Bölge kodları olmadan hiçbir model 0,80 hedefine ulaşmıyor. Yapısal bilgiler kuklanın açıkça üstünde ve bölge kodlarının üstüne 0,019–0,033 ekliyor. Bölge kodu büyük olasılıkla sarsıntının o yerdeki gücünü dolaylı olarak taşıyor; veride sarsıntı şiddeti olmadığı için bunu sınayamadık. İki yöntem de neden-sonuç göstermez.
+
+### 9.5 Risk profilleri (K-Means)
+
+Binaları hedefi ve bölge kodlarını kullanmadan, yalnızca yapısal özelliklerine göre kümeledik. Siluete göre 5 küme seçtik ve ağır hasar oranına sonradan baktık. Tüm eğitim binalarında oran %33,5.
+
+| Küme | Profil | Binaların payı | Ağır hasar oranı |
+|---|---|---|---|
+| 1 | Yaygın tip: ortalama 2,2 kat, çoğu çamur harçlı taş | %61,4 | %34,9 |
+| 2 | Tek katlı ve alçak | %15,2 | %26,7 |
+| 3 | Eski (ortalama 54 yıl), yaklaşık 3 katlı | %12,9 | %40,5 |
+| 4 | Geniş alanlı, çimento harçlı tuğla daha sık | %6,0 | %14,2 |
+| 5 | Birden fazla ailenin yaşadığı binalar | %4,5 | %41,9 |
+
+Kümeler iç içe geçiyor (siluet 0,187), bu yüzden onları kesin tipler değil, kaba profiller olarak okuyoruz.
+
+## 10. İşe Yaramayanlar, Sınırlılıklar ve Riskler
+
+### 10.1 İşe yaramayanlar
+
+- **Yumuşak oylama:** Üç modeli birleştirmek 0,861 verdi, tek başına XGBoost'un (0,864) altında kaldı.
+- **Naive Bayes'te alt örnekleme:** ROC-AUC 0,814'te kaldı, makro F1 0,530'dan 0,502'ye düştü.
+- **69 öznitelikle k-NN:** 0,834'te kaldı. 10 öznitelikle 0,853'e çıktı.
+- **χ² ile seçim:** Yalnızca 0/1 sütunları puanlayabildiği için bölge kodlarını göremedi ve 0,612'de kaldı.
+- **Baştan dengelenmiş veri:** Öneride vardı, vazgeçtik (2.1). Dengelemeyi katların içine aldık.
+
+### 10.2 Sınırlılıklar
+
+- **Tek deprem.** Model 2015 depreminin hasar düzenini öğreniyor. Başka bir depremde ya da ülkede aynı başarıyı beklemiyoruz.
+- **Görülmemiş bölge.** Katları ve test kümesini rastgele ayırdık; aynı bölgelerin binaları hem eğitimde hem testte var. Modelin hiç görmediği bir bölgedeki başarısını ölçmedik, daha düşük olmasını bekliyoruz.
+- **Eksik bilgi.** Veride sarsıntı şiddeti ve merkeze uzaklık yok. Temel, çatı ve zemin tipleri harflerle gizlendiği için bu sonuçları mühendislik diline çeviremiyoruz.
+- **Deprem sonrası anket.** Aile sayısı ve ikincil kullanım deprem öncesini yansıtmayabilir. Modelin bunlara az dayanması (permütasyonda düşüş en fazla 0,002) riski azaltıyor.
+- **Tek eşik.** Bütün bölgelerde aynı eşiği kullandık. Bölgeye göre ayrı eşik denemedik.
+- **Ayar araması.** Ayarları 60 bin binalık örnekte ve sınırlı sayıda seçenekle aradık. Daha geniş bir arama sıralamayı değiştirebilir, çünkü ilk üç model birbirine çok yakın.
+
+### 10.3 Riskler
+
+- **Yanlış güven.** Az hasarlı bölgelerde modelin "ağır değil" demesi binanın güvenli olduğu anlamına gelmez; oradaki ağır hasarlı binaların çoğunu kaçırıyor. Model, uzman incelemesinin yerine kullanılmamalı.
+- **Adaletsiz öncelik.** Sıralama büyük ölçüde konuma dayandığı için yardım, geçmişte çok hasar gören bölgelere yığılabilir ve diğer bölgelerdeki riskli binalar geri planda kalabilir.
+- **Hesap güvenilirliği.** Çalışma sırasında bir bilgisayarda bellek arızası bulduk. O bilgisayardaki sonuçları kullanmadık, ilgili defterleri başka bir bilgisayarda baştan çalıştırdık.
 
 ## 11. Ortam, Depo ve Yeniden Üretme
 
