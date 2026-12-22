@@ -36,9 +36,9 @@ Hedefimiz, son testte en az 0,80 ROC-AUC elde ederek sabit puan veren kukla mode
 
 | Üye | Planlanan katkı |
 |---|---|
-| Muhammet Emin Çapan | Ortak kod, filtre yöntemleri, Naive Bayes ve artırma modelleri, coğrafi kodsuz deney, rapor 6, 8 ve 11–12 |
-| Emin Akif Erzurumlu | Veri analizi, gömülü seçim, karar ağacı, rastgele orman ve Extra Trees, rapor 1–5 ve raporun birleştirilmesi |
-| Emre Özkaya | Sızıntı kontrolü, sarmalayıcı seçim, k-NN, yumuşak oylama, K-Means, rapor 9–10 ve video montajı |
+| Muhammet Emin Çapan | Ortak kod, filtre yöntemleri, Naive Bayes ve artırma modelleri, coğrafi kodsuz deney, rapor 6, 8 ve 11–12, video montajı |
+| Emin Akif Erzurumlu | Veri analizi, gömülü seçim, karar ağacı, rastgele orman ve Extra Trees, rapor 1–5 ve raporun birleştirilmesi, video montajı |
+| Emre Özkaya | Sızıntı kontrolü, sarmalayıcı seçim, k-NN, yumuşak oylama, K-Means, rapor 9–10 |
 
 Her üye kukla model ve lojistik regresyonu da çalıştıracak, kendi yöntemini yazacak ve videoda anlatacak. Son değerlendirmeyi birlikte yapacağız.
 
