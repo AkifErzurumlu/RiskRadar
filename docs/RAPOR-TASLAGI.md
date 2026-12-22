@@ -36,9 +36,9 @@ Hedefimiz, son testte en az 0,80 ROC-AUC elde ederek sabit puan veren kukla mode
 
 | Üye | Planlanan katkı |
 |---|---|
-| Muhammet Emin Çapan | Ortak kod, filtre yöntemleri, Naive Bayes ve artırma modelleri, coğrafi kodsuz deney, rapor 6, 8 ve 11–12 |
-| Emin Akif Erzurumlu | Veri analizi, gömülü seçim, karar ağacı, rastgele orman ve Extra Trees, rapor 1–5 ve raporun birleştirilmesi |
-| Emre Özkaya | Sızıntı kontrolü, sarmalayıcı seçim, k-NN, yumuşak oylama, K-Means, rapor 9–10 ve video montajı |
+| Muhammet Emin Çapan | Ortak kod, filtre yöntemleri, Naive Bayes ve artırma modelleri, coğrafi kodsuz deney, rapor 6, 8 ve 11–12, video montajı |
+| Emin Akif Erzurumlu | Veri analizi, gömülü seçim, karar ağacı, rastgele orman ve Extra Trees, rapor 1–5 ve raporun birleştirilmesi, video montajı |
+| Emre Özkaya | Sızıntı kontrolü, sarmalayıcı seçim, k-NN, yumuşak oylama, K-Means, rapor 9–10 |
 
 Her üye kukla model ve lojistik regresyonu da çalıştıracak, kendi yöntemini yazacak ve videoda anlatacak. Son değerlendirmeyi birlikte yapacağız.
 
@@ -292,7 +292,7 @@ En yüksek ROC-AUC'yi 0,864 ile XGBoost verdi. Ağır hasarlı binaların yakla�
 
 ### 8.1 Protokol
 
-Veriyi hedefe göre katmanlı olarak %80 eğitim (208.480 bina) ve %20 test (52.121 bina) diye böldük (`random_state=42`). Test kümesini bölmeden hemen sonra kenara ayırdık. Onu kazanan modeli ve eşiği dondurduktan sonra, üçümüzün onayıyla ve yalnızca bir kez açtık.
+Veriyi hedefe göre katmanlı olarak %80 eğitim (208.480 bina) ve %20 test (52.121 bina) diye böldük (`random_state=42`). Test kümesini bölmeden hemen sonra kenara ayırdık. Onu kazanan modeli ve eşiği dondurduktan sonra yalnızca bir kez açtık.
 
 Ayarları, eğitim verisinden katmanlı aldığımız 60 bin satırda 3 katlı çapraz doğrulamayla aradık. Modelleri ise tüm eğitim verisinde aynı 15 katla (5 kat × 3 tekrar, katmanlı) karşılaştırdık. Üçümüz de katları, ön işlemeyi ve ölçütleri ortak koddan (`src/ortak.py`) aldığımız için skorlarımız doğrudan karşılaştırılabiliyor.
 
@@ -430,7 +430,6 @@ Kümeler iç içe geçiyor (siluet 0,187), bu yüzden onları kesin tipler deği
 
 - **Yanlış güven.** Az hasarlı bölgelerde modelin "ağır değil" demesi binanın güvenli olduğu anlamına gelmez; oradaki ağır hasarlı binaların çoğunu kaçırıyor. Model, uzman incelemesinin yerine kullanılmamalı.
 - **Adaletsiz öncelik.** Sıralama büyük ölçüde konuma dayandığı için yardım, geçmişte çok hasar gören bölgelere yığılabilir ve diğer bölgelerdeki riskli binalar geri planda kalabilir.
-- **Hesap güvenilirliği.** Çalışma sırasında bir bilgisayarda bellek arızası bulduk. O bilgisayardaki sonuçları kullanmadık, ilgili defterleri başka bir bilgisayarda baştan çalıştırdık.
 
 ## 11. Ortam, Depo ve Yeniden Üretme
 
