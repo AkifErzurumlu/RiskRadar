@@ -471,7 +471,7 @@ Kod, defterler ve belgeler herkese açık: https://github.com/AkifErzurumlu/Risk
 
 Rastgelelik içeren her adımda `random_state=42` kullandık. Bölme ve katlar ortak koddan geldiği için herkes aynı binalarla çalışıyor. Bazı ölçümleri farklı bilgisayarlarda yineledik (Naive Bayes'te alt örnekleme, rastgele ormanın 15 katlı skoru, karar eşiği ve hata analizi defteri); sonuçlar aynı çıktı.
 
-**Temiz kurulum testi.** Depoyu boş bir klasöre indirip README adımlarıyla kurduk. Linux'ta keşifsel analiz ve K-Means defterlerinin sayısal çıktıları depodakiyle birebir aynı çıktı. *(Windows'ta bütün defterlerle yapılan testin sonucu buraya yazılacak, #17.)*
+**Temiz kurulum testi.** Depoyu boş bir klasöre indirip README adımlarıyla kurduk. Windows'ta yedi defterin hepsi hatasız çalıştı (toplam yaklaşık 7 saat). Tablolardaki bütün skorlar depodakiyle aynı çıktı. Süreler dışında yalnızca sarmalayıcı defterdeki eşli testlerde küçük farklar gördük: geri elemenin farkı −0,0025 yerine −0,0026 oldu, bazı t değerleri de biraz değişti. Hiçbir sonuç ya da karar değişmedi. Linux'ta denediğimiz keşifsel analiz ve K-Means defterleri de aynı çıktıyı verdi.
 
 ## 12. Sonuç
 
