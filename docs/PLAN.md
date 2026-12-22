@@ -107,7 +107,7 @@ Her işin ayrıntısı kendi GitHub Issue'sunda. İşi bitiren PR açıklamasın
 | 12 | Eşli testler, eşik seçimi, test kümesini bir kez açma, ekip tablosu | Birlikte | 5, 6, 7, 9 | [#13](https://github.com/AkifErzurumlu/RiskRadar/issues/13) |
 | 13 | Hata analizi ve permütasyon önemi | Kazanan modelin sahibi | 12 | [#14](https://github.com/AkifErzurumlu/RiskRadar/issues/14) |
 | 14 | Rapor | Emin Akif toplar, herkes kendi bölümünü yazar | 8–13 | [#15](https://github.com/AkifErzurumlu/RiskRadar/issues/15) |
-| 15 | Video (en fazla 10 dakika) | Emre toplar, herkes konuşur | 12 | [#16](https://github.com/AkifErzurumlu/RiskRadar/issues/16) |
+| 15 | Video (en fazla 10 dakika) | Muhammet Emin ve Emin Akif toplar, herkes konuşur | 12 | [#16](https://github.com/AkifErzurumlu/RiskRadar/issues/16) |
 | 16 | Temiz kurulumla baştan çalıştırma testi | Muhammet Emin | 12 | [#17](https://github.com/AkifErzurumlu/RiskRadar/issues/17) |
 | 17 | GitHub ve ALMS yüklemesi | Her üye ayrı ayrı | 14, 15, 16 | [#18](https://github.com/AkifErzurumlu/RiskRadar/issues/18) |
 
@@ -124,7 +124,7 @@ Bir adım bitmeden sonrakine geçilmez. Aynı adımdaki işler aynı anda yapıl
 | 5 | Coğrafi kodsuz deneme [#12](https://github.com/AkifErzurumlu/RiskRadar/issues/12) | Rapor 7. bölüm, kendi modelleri | 10 teknik tablosunu topla [#10](https://github.com/AkifErzurumlu/RiskRadar/issues/10), sonra K-Means [#11](https://github.com/AkifErzurumlu/RiskRadar/issues/11) |
 | 6 | Birlikte: eşli testler, eşik, test kümesini bir kez açma [#13](https://github.com/AkifErzurumlu/RiskRadar/issues/13) | Birlikte [#13](https://github.com/AkifErzurumlu/RiskRadar/issues/13) | Birlikte [#13](https://github.com/AkifErzurumlu/RiskRadar/issues/13) |
 | 7 | Temiz kurulum testi [#17](https://github.com/AkifErzurumlu/RiskRadar/issues/17) | Rapor bölümlerini toplamaya başla [#15](https://github.com/AkifErzurumlu/RiskRadar/issues/15) | Video planı [#16](https://github.com/AkifErzurumlu/RiskRadar/issues/16) |
-| 8 | Kendi rapor bölümleri ve video kaydı | Raporu bitir [#15](https://github.com/AkifErzurumlu/RiskRadar/issues/15) | Kendi rapor bölümleri, videoyu birleştir [#16](https://github.com/AkifErzurumlu/RiskRadar/issues/16) |
+| 8 | Kendi rapor bölümleri ve video kaydı, videoyu birleştir [#16](https://github.com/AkifErzurumlu/RiskRadar/issues/16) | Raporu bitir [#15](https://github.com/AkifErzurumlu/RiskRadar/issues/15), video kaydı, videoyu birleştir [#16](https://github.com/AkifErzurumlu/RiskRadar/issues/16) | Kendi rapor bölümleri ve video kaydı |
 | 9 | Yükleme [#18](https://github.com/AkifErzurumlu/RiskRadar/issues/18) | Yükleme [#18](https://github.com/AkifErzurumlu/RiskRadar/issues/18) | Yükleme [#18](https://github.com/AkifErzurumlu/RiskRadar/issues/18) |
 
 Hata analizi [#14](https://github.com/AkifErzurumlu/RiskRadar/issues/14) 7. adımda yapılır; sahibi 6. adımda kazanan modelin sahibidir.
