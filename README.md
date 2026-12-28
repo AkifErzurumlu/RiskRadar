@@ -6,6 +6,12 @@ FET445 Veri Madenciliği final projesi. Veri: 2015 Nepal depremi, [Richter's Pre
 
 **Ekip:** Muhammet Emin Çapan, Emin Akif Erzurumlu, Emre Özkaya
 
+## Proje çıktıları
+
+- [Proje raporu](EminAkifErzurumlu_23040301074_RiskRadar_FET445_ProjectReport.pdf)
+- [PowerPoint sunumu](EminAkifErzurumlu_23040301074_RiskRadar_FET445_Presentation.pptx)
+- Sunum videosu: [YouTube](https://youtu.be/hxrd5cs0Q9U), [MP4](EminAkifErzurumlu_23040301074_RiskRadar_FET445_Presentation.mp4)
+
 ## Ekip üyesiysen buradan başla
 
 1. **[GitHub rehberini](docs/GITHUB-REHBERI.md) aç** ve "Bir kere yapılacaklar" bölümünü bitir. Hiç Git bilmiyorsan da yeter.
