@@ -12,6 +12,14 @@ FET445 Veri Madenciliği final projesi. Veri: 2015 Nepal depremi, [Richter's Pre
 - [PowerPoint sunumu](EminAkifErzurumlu_23040301074_RiskRadar_FET445_Presentation.pptx)
 - Sunum videosu: [YouTube](https://youtu.be/hxrd5cs0Q9U), [MP4](EminAkifErzurumlu_23040301074_RiskRadar_FET445_Presentation.mp4)
 
+## Veri seti
+
+[Richter's Predictor: Modeling Earthquake Damage, DrivenData](https://www.drivendata.org/competitions/57/nepal-earthquake/): 260.601 bina, 38 öznitelik.
+
+- **Neden depoda değil?** Yarışma kuralları verinin yayımlanmasını ve yeniden dağıtılmasını yasaklıyor.
+- **Nasıl edinilir?** DrivenData'ya ücretsiz üye olup yarışmaya katılan herkes aynı iki dosyayı indirebilir. Adımlar: [data/README.md](data/README.md).
+- **İçinde ne var?** Her sütunun anlamı, türü, eksik değer yüzdesi ve rolü [veri sözlüğünde](docs/VERI-SOZLUGU.md).
+
 ## Ekip üyesiysen buradan başla
 
 1. **[GitHub rehberini](docs/GITHUB-REHBERI.md) aç** ve "Bir kere yapılacaklar" bölümünü bitir. Hiç Git bilmiyorsan da yeter.
